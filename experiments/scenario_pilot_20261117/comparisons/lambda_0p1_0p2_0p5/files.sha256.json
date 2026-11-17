@@ -1,0 +1,22 @@
+{
+  "REPORT.md": "f2c2b2e1c478b897a545fcd3fe64f4e5ac93f32f4572fdd35a40b45fdc9f8ffd",
+  "aggregate_by_split.csv": "100200b6eff3c4437ab462a83bce5d27f7d660d120622dbe243c0dc938a3a5bd",
+  "analyze_condition_loss_ablation.py": "28beaa47e6933e1f9f896837917979ee6abc91626381a6f9afd7853d04330e56",
+  "comparison_audit.json": "6e725efe5810556cb2ef0fb11485247e1ff33041c6762ddc5b35bc05ebbdbc48",
+  "findings.json": "fdc479773f2223b98ff5838df543594f183fcd85d3d524f06999b1084a76403d",
+  "joint_hit_rates.png": "a19e76315d674ba85121af0e4750a00644e265bcf47afb69cc37f112bd439605",
+  "models.csv": "fe45f694485a08f30267a7382aa8f283ec66deee31c4c47e3dff44ce04765d59",
+  "overall_summary.csv": "1516592b1fd0263850e54698a63a0a05e75728a08d5736fb7d23a0dfbad85e2b",
+  "quality_metrics.csv": "0faa3cb54739adb5aac0b6f96bb8eba5c31ef1b2f572888ae402e555ec6aef63",
+  "repair_and_shape_diversity.png": "9f5e841fc31ae8fb33c432fb182a0ec7c089147325518c22ecbafbf2cfca8483",
+  "scatter_test_E0.png": "3dbff497e2621427f9fa6bcef7063ed11cb8e49b101010fbfdde7fd053d3511e",
+  "scatter_test_E1.png": "e9409c1d2cb03da9738272fbfa56f7515267293ea142e98839ad9b6668134f11",
+  "scatter_train_E0.png": "3e14a2029c4e5d4421be82b2c3b55af54827fb69a8ca43211a5e50d647fce41c",
+  "scatter_train_E1.png": "d1467fe28eace3286f2472ee28f16af835127ec661e21c28fb492eb95a120843",
+  "scatter_validation_E0.png": "edf4cf2993ae49b29056b77c5df5e3ad7224b176aaf6e9b8a067ceca2ba9048e",
+  "scatter_validation_E1.png": "8bfda82f0f5a7136c28f10b081334bf941feb5a01df927e682d43e9bcfefe547",
+  "shape_pairs.csv": "66076f5c966273fc3da81bd935bf4cb070e77c07662475d65e81ec3ef0ec65db",
+  "test_condition_loss_analysis.py": "09b301dbfb1e6b390089a937ed0bd48bed9dce7477cd23aa597626f234cb22a0",
+  "tests.json": "7f5032a902fe32ce16638ba8464d83b34ad7b72cad5e6d5fe0027dd4dd9077d6",
+  "validation_learning_curves.png": "4603015460bde7baede8b0a64c24c8c9d3182102ededf604d7909baa97c3e43d"
+}

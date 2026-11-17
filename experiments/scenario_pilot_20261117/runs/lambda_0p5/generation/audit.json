@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "audited_tasks": 21,
+  "candidate_count": 42000,
+  "retained_count": 8400,
+  "max_close_reconstruction_relative_error": 2.1756883394896676e-07,
+  "close_reconstruction_relative_tolerance": 9.5367431640625e-07,
+  "checks": [
+    "data/checkpoint/code/artifact hashes",
+    "train-only scaler recomputation",
+    "2018-only best checkpoint",
+    "forecast labels from equal-weight price returns",
+    "causal forecast floors",
+    "separate background periods",
+    "all candidate R/sigma",
+    "per-forecast 20% relative filter",
+    "5x candidate cap",
+    "retained HLC and continuity",
+    "20 paths per background cap",
+    "exact duplicates",
+    "failure status consistency"
+  ],
+  "rows": [
+    {
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.9804030049197507e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.961248509152469e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.8418136349396264e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 2.0738964046085329e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.6218363152464832e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.618042952955534e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "H_historical",
+      "split": "train",
+      "candidates_checked": 4000,
+      "retained_checked": 800,
+      "max_close_reconstruction_relative_error": 1.9283494867572415e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.8442661542383831e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 2.0692619673301493e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.734773648065513e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.7593681256311555e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.4596121289400799e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.9144538365711838e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "H_historical",
+      "split": "validation",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.4883709542612422e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.88109849585949e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.8735292495186684e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 2.0700025049613657e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.6951003123377717e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 2.1756883394896676e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.4820456584185848e-07,
+      "passed": true
+    },
+    {
+      "forecast_id": "H_historical",
+      "split": "test",
+      "candidates_checked": 1000,
+      "retained_checked": 200,
+      "max_close_reconstruction_relative_error": 1.5497559713306686e-07,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No open prices exist in the source/model.",
+    "Contract checks do not establish financial realism or RL benefit."
+  ]
+}

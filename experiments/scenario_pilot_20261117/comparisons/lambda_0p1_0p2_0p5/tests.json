@@ -1,0 +1,9 @@
+{
+  "passed": 42,
+  "existing_generation_tests": 37,
+  "new_analysis_tests": 5,
+  "commands": [
+    "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /opt/anaconda3/envs/finrl_exp/bin/python -m pytest tests/test_scenario_generation.py tests/test_joint_conditions.py tests/test_spx.py -q --disable-warnings",
+    "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /opt/anaconda3/envs/finrl_exp/bin/python -m pytest tests/test_condition_loss_analysis.py -q --disable-warnings"
+  ]
+}

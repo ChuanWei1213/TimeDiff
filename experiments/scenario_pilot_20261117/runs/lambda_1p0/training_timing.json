@@ -1,0 +1,8 @@
+{
+  "wall_seconds": 245.70931366365403,
+  "validation_seconds": 48.560741054825485,
+  "validation_calls": 41,
+  "torch_save_seconds": 0.0052528539672493935,
+  "training_setup_and_io_residual_seconds": 197.1433197548613,
+  "clock": "monotonic wall clock; CUDA synchronized around validation"
+}

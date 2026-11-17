@@ -1,0 +1,298 @@
+..........................................                               [100%]
+=============================== warnings summary ===============================
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 26085 (\N{CJK UNIFIED IDEOGRAPH-65E5}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 32047 (\N{CJK UNIFIED IDEOGRAPH-7D2F}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 31309 (\N{CJK UNIFIED IDEOGRAPH-7A4D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 22577 (\N{CJK UNIFIED IDEOGRAPH-5831}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 37228 (\N{CJK UNIFIED IDEOGRAPH-916C}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 27604 (\N{CJK UNIFIED IDEOGRAPH-6BD4}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 24067 (\N{CJK UNIFIED IDEOGRAPH-5E03}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 35347 (\N{CJK UNIFIED IDEOGRAPH-8A13}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 32244 (\N{CJK UNIFIED IDEOGRAPH-7DF4}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 25277 (\N{CJK UNIFIED IDEOGRAPH-62BD}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 20013 (\N{CJK UNIFIED IDEOGRAPH-4E2D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 26781 (\N{CJK UNIFIED IDEOGRAPH-689D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 20214 (\N{CJK UNIFIED IDEOGRAPH-4EF6}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 29983 (\N{CJK UNIFIED IDEOGRAPH-751F}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 36335 (\N{CJK UNIFIED IDEOGRAPH-8DEF}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 24465 (\N{CJK UNIFIED IDEOGRAPH-5F91}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 24180 (\N{CJK UNIFIED IDEOGRAPH-5E74}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 27874 (\N{CJK UNIFIED IDEOGRAPH-6CE2}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 21205 (\N{CJK UNIFIED IDEOGRAPH-52D5}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 29575 (\N{CJK UNIFIED IDEOGRAPH-7387}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 33287 (\N{CJK UNIFIED IDEOGRAPH-8207}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 37197 (\N{CJK UNIFIED IDEOGRAPH-914D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 23565 (\N{CJK UNIFIED IDEOGRAPH-5C0D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 24460 (\N{CJK UNIFIED IDEOGRAPH-5F8C}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 65372 (\N{FULLWIDTH VERTICAL LINE}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 27511 (\N{CJK UNIFIED IDEOGRAPH-6B77}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 21490 (\N{CJK UNIFIED IDEOGRAPH-53F2}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 12289 (\N{IDEOGRAPHIC COMMA}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 21462 (\N{CJK UNIFIED IDEOGRAPH-53D6}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:276: UserWarning: Glyph 27171 (\N{CJK UNIFIED IDEOGRAPH-6A23}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "condition_distributions.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 29983 (\N{CJK UNIFIED IDEOGRAPH-751F}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 25104 (\N{CJK UNIFIED IDEOGRAPH-6210}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 24460 (\N{CJK UNIFIED IDEOGRAPH-5F8C}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 20132 (\N{CJK UNIFIED IDEOGRAPH-4EA4}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 26131 (\N{CJK UNIFIED IDEOGRAPH-6613}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 26085 (\N{CJK UNIFIED IDEOGRAPH-65E5}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 31561 (\N{CJK UNIFIED IDEOGRAPH-7B49}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 27402 (\N{CJK UNIFIED IDEOGRAPH-6B0A}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 32068 (\N{CJK UNIFIED IDEOGRAPH-7D44}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 21512 (\N{CJK UNIFIED IDEOGRAPH-5408}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 28136 (\N{CJK UNIFIED IDEOGRAPH-6DE8}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 36215 (\N{CJK UNIFIED IDEOGRAPH-8D77}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 40670 (\N{CJK UNIFIED IDEOGRAPH-9EDE}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 65307 (\N{FULLWIDTH SEMICOLON}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 27874 (\N{CJK UNIFIED IDEOGRAPH-6CE2}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 21205 (\N{CJK UNIFIED IDEOGRAPH-52D5}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 37197 (\N{CJK UNIFIED IDEOGRAPH-914D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 23565 (\N{CJK UNIFIED IDEOGRAPH-5C0D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 30495 (\N{CJK UNIFIED IDEOGRAPH-771F}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 23526 (\N{CJK UNIFIED IDEOGRAPH-5BE6}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 36335 (\N{CJK UNIFIED IDEOGRAPH-8DEF}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 24465 (\N{CJK UNIFIED IDEOGRAPH-5F91}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 21516 (\N{CJK UNIFIED IDEOGRAPH-540C}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 19968 (\N{CJK UNIFIED IDEOGRAPH-4E00}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 27511 (\N{CJK UNIFIED IDEOGRAPH-6B77}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 21490 (\N{CJK UNIFIED IDEOGRAPH-53F2}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 33287 (\N{CJK UNIFIED IDEOGRAPH-8207}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 26781 (\N{CJK UNIFIED IDEOGRAPH-689D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 20214 (\N{CJK UNIFIED IDEOGRAPH-4EF6}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 19979 (\N{CJK UNIFIED IDEOGRAPH-4E0B}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 65292 (\N{FULLWIDTH COMMA}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 19981 (\N{CJK UNIFIED IDEOGRAPH-4E0D}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_joint_conditions.py::test_checkpoint_to_artifacts_and_non_overwrite
+  /home/cwei1213/TimeDiff/evaluation/joint_condition_diagnostics.py:296: UserWarning: Glyph 30340 (\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.
+    fig.savefig(out / "within_condition_paths.png", dpi=160)
+
+tests/test_spx.py::test_frozen_ar_condition_gradient_and_sampling[x_start-dpm]
+tests/test_spx.py::test_frozen_ar_condition_gradient_and_sampling[x_start-none]
+tests/test_spx.py::test_condition_loss_integration_and_gradient[x_start]
+  /home/cwei1213/TimeDiff/models_diffusion/diffusion_worker.py:150: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+    lvlb_weights = 0.8 * np.sqrt(torch.Tensor(alphas_cumprod)) / (2. * 1 - torch.Tensor(alphas_cumprod))
+
+tests/test_spx.py::test_frozen_ar_condition_gradient_and_sampling[x_start-dpm]
+  /opt/anaconda3/envs/finrl_exp/lib/python3.10/site-packages/torch/autograd/graph.py:979: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12080). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+42 passed, 75 warnings in 7.47s

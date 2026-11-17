@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "lambda_condition": 0.5,
+  "started_utc": "2026-11-15T07:56:19.923921+00:00",
+  "physical_gpu": "1",
+  "gpu": "NVIDIA GeForce RTX 2080",
+  "baseline": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114",
+  "data_sha256": "7c52d084e8bfb689d5138c97429d0b63c0707120ab9f32d330d6adb1cfcfbedc",
+  "training_seconds": 250.2648876775056,
+  "frozen_ar_identical_to_baseline": true,
+  "completed_utc": "2026-11-15T08:01:43.978196+00:00",
+  "wall_seconds": 324.0542891602963,
+  "generation_status": "complete",
+  "generation_seconds": 71.86543138884008,
+  "paired_backgrounds_targets_and_seeds_verified": true
+}

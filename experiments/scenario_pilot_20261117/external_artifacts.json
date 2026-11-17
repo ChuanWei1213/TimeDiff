@@ -1,0 +1,915 @@
+{
+  "captured_utc": "2026-11-17T08:11:28.505680+00:00",
+  "repository_head_before_capture": "667771c6701c866a0e9de5df1224b7b319573085",
+  "notion_report": "https://app.notion.com/p/41ace2558eff81458aa1f36ad447a5f2",
+  "notion_snapshot_image_count": 8,
+  "available_current_figures": 10,
+  "external_roots": {
+    "lambda_0p1": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114",
+    "lambda_0p2": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2",
+    "lambda_0p5": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5",
+    "lambda_1p0": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0"
+  },
+  "ppo_roots": {
+    "steps1_3_20261115": "/mnt/sda/cwei1213/timediff_finrl/steps1_3_20261115",
+    "random_k_20261116": "/mnt/sda/cwei1213/timediff_finrl/random_k_20261116",
+    "e0_10seeds_val2018_2019_20261116": "/mnt/sda/cwei1213/timediff_finrl/e0_10seeds_val2018_2019_20261116"
+  },
+  "large_artifact_policy": "Generated npy/npz arrays and PPO model ZIPs stay at the original local roots. Their run manifests, bank manifests and checkpoint SHA-256 inventories are tracked here. Four small TimeDiff model.pt files are included in Git.",
+  "copied_files": [
+    {
+      "tracked_path": "runs/lambda_0p1/train/model.pt",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/train/model.pt",
+      "size_bytes": 1290829,
+      "sha256": "7ea754405f8ba4fbdbe1a8dc8ac55698c7f33f00d20b0e692e1ffef2072ca3dd"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/train/metadata.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/train/metadata.json",
+      "size_bytes": 7015,
+      "sha256": "786613ae43a2e4ebf4b062d3eb8adc8e86f9d9651e0d7d9b6aa55986e345b6c4"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/train/training.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/train/training.csv",
+      "size_bytes": 5186,
+      "sha256": "8a561eb0cce725c48155193c0150faa8ae18ca2a8d656d2db274e1b0ed4b2e3c"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/train/train_conditions.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/train/train_conditions.csv",
+      "size_bytes": 131909,
+      "sha256": "f22adba056d0e62c3492e8a72b0150551e3275e5e686fbb15192435e6b8f6e99"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/manifest.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/manifest.json",
+      "size_bytes": 55917,
+      "sha256": "8490f189d979c9f1a2ffe97fc7f479cd413bb34656f39e873bdbdcd260f1120b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/forecasts.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/forecasts.csv",
+      "size_bytes": 3815,
+      "sha256": "dc642e42703ceb3d095d6358ecfdf62a6405ffb226f74584a0b8e025835b8794"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/generation_summary.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/generation_summary.csv",
+      "size_bytes": 3222,
+      "sha256": "2a50cfd811bb3cd73bb27f56e5f8b7bfae63c2c3ec16a281f695f2412fe3004d"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/audit.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/audit.json",
+      "size_bytes": 5862,
+      "sha256": "d413c789946fdfbe7a5044c0041ea593b14421fe16448f0df4074916f221b608"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/H_historical/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/H_historical/test/summary.json",
+      "size_bytes": 1850,
+      "sha256": "7909959f2fe432d9640f1cfe92fb9644c9d146af5293cb29670020f23ac710d4"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/H_historical/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/H_historical/train/summary.json",
+      "size_bytes": 1859,
+      "sha256": "dbc80d8b2c3eda9f770b0c154d28e8dcb4572cdda747b8b3dbacfbbc10af7c12"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/H_historical/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/H_historical/validation/summary.json",
+      "size_bytes": 1858,
+      "sha256": "0070b259a38a1c495af2522a49395fa6dc87afc22880085c155e0ef78e05014b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E0_f0/test/summary.json",
+      "size_bytes": 1852,
+      "sha256": "edd9ecd40870e4c6b1f8e1eea3f60241ffb21ab5934fc95589344b39c9a8c593"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E0_f0/train/summary.json",
+      "size_bytes": 1853,
+      "sha256": "276671524844d3722790042676bf1ee20f59a13fe949834f1ebb622734d8d210"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E0_f0/validation/summary.json",
+      "size_bytes": 1855,
+      "sha256": "c07c9706669c251f7f17418765cddf5a8bc1ae558bfcd0c3689663a710cf6e65"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E1_f0/test/summary.json",
+      "size_bytes": 1853,
+      "sha256": "190a5570f3316d97f7e93c294adede5c4c09658f482c1b10dbea26502cf1907d"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E1_f0/train/summary.json",
+      "size_bytes": 1859,
+      "sha256": "68dc510b5669cf8ef1a467c00c562a3b1d288780e290a5da123f3d4cf8b90616"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/bear_2022_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/bear_2022_E1_f0/validation/summary.json",
+      "size_bytes": 1859,
+      "sha256": "939f7d81789cd069a25db4f95b2f77b0b5aa336a5a9fb75eb8816734c9b4d9dd"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E0_f0/test/summary.json",
+      "size_bytes": 1854,
+      "sha256": "1e7f9b3f97b0a54d744d64045329cbde9e60d8c505637d53eff406deb5bb1364"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E0_f0/train/summary.json",
+      "size_bytes": 1856,
+      "sha256": "dbcec56442c45b6d115dfcd1adfcb526fcb51df40c9791553dd5539fc7b7f880"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1858,
+      "sha256": "5493d6057e8f5a1fe8590d117676db15c3a6e4e3d49faa3679353a3662deb116"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E1_f0/test/summary.json",
+      "size_bytes": 1852,
+      "sha256": "b40c99f4768851bc5203316ce6f9ae69c41a0a33c4b8d697ba0c60a6216d7fff"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E1_f0/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "01c80e0d36ba0fcc698f34d5d81c780e53ce307780746978f39af47abcc4462b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/crash_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/crash_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1845,
+      "sha256": "6583fcdce0fca2f077b83a7d259075f3eee6b71864d65db74879956cec968377"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E0_f0/test/summary.json",
+      "size_bytes": 1825,
+      "sha256": "67c857583bafbf7b926c8dfe97a38cceb3c17f102ed96cac956c7a9045094473"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E0_f0/train/summary.json",
+      "size_bytes": 1855,
+      "sha256": "1b210386965e6f2cb619976ca8240f9df01e5330a059ac91a18a834c27b71e6b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1846,
+      "sha256": "53fee88dcc18a6510988d9741b3542deea4718d6fb637f53620fb949f58b720c"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E1_f0/test/summary.json",
+      "size_bytes": 1853,
+      "sha256": "c2947c021bf2cf78eed73c11c123376ff88f207545d3fb7e61ac291c759da6bb"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E1_f0/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "bc21ad5193b398a920e2525b98fca4f54aac8a3c81da939a6281804b6a69d60a"
+    },
+    {
+      "tracked_path": "runs/lambda_0p1/generation/rebound_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/run_20261114/generation/rebound_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1861,
+      "sha256": "06eb4fc0f0ea93885b0cf181a46ba6b804957ce972c11825edc75c508bcd7fe8"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/train/model.pt",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/train/model.pt",
+      "size_bytes": 1290957,
+      "sha256": "51a845df42376df0fda69a980b9dce26b211fe648b4170e59e353ca11f41570d"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/train/metadata.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/train/metadata.json",
+      "size_bytes": 7060,
+      "sha256": "cf8ee4de7b89e3ab7df09d4861c582e3b9f9dc6ed3b56fc27423206bbb3e8729"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/train/training.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/train/training.csv",
+      "size_bytes": 5177,
+      "sha256": "c861caefa3352fe013d3452250b8d0dd50c04237029c559422ef39947d76c075"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/train/train_conditions.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/train/train_conditions.csv",
+      "size_bytes": 131909,
+      "sha256": "f22adba056d0e62c3492e8a72b0150551e3275e5e686fbb15192435e6b8f6e99"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/manifest.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/manifest.json",
+      "size_bytes": 55994,
+      "sha256": "5d5043725c721008f3ee6311ed7265e1c7b54f4c2ee6129acdeaa782ea8ba20c"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/forecasts.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/forecasts.csv",
+      "size_bytes": 3815,
+      "sha256": "dc642e42703ceb3d095d6358ecfdf62a6405ffb226f74584a0b8e025835b8794"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/generation_summary.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/generation_summary.csv",
+      "size_bytes": 3245,
+      "sha256": "12c0579641ba124b6df2bdd7900aff6351ce8700e029897cc6343a9a8707840f"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/audit.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/audit.json",
+      "size_bytes": 5867,
+      "sha256": "d68a2352681922c8ab8852f0e191bde0edc9850d7614d98f3de9a482bb08c510"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/execution.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/execution.json",
+      "size_bytes": 684,
+      "sha256": "9e6ec77bc1d2c5ccf694f56f3583e26d8de2fd9bd39ad2e84ff43b260808bf67"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/initialization.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/initialization.json",
+      "size_bytes": 221,
+      "sha256": "a973ee7d2299a40580b51f6bc794cf88ec277773951cbe5166931b836a2ed47b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/training_timing.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/training_timing.json",
+      "size_bytes": 291,
+      "sha256": "c89360e22d6f3a650d65f5ca70bb8a186f6e6e78c6d24b440e0042f25d43ca8e"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/H_historical/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/H_historical/test/summary.json",
+      "size_bytes": 1850,
+      "sha256": "a27aeb34ef87f5450976e35c9bfafb82b1be6e064c747a4d6b0804355c3aa515"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/H_historical/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/H_historical/train/summary.json",
+      "size_bytes": 1851,
+      "sha256": "c8541cfcdd633440af5831c72958bc73af46f9e884f4936b5b7ecfd6372dbd14"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/H_historical/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/H_historical/validation/summary.json",
+      "size_bytes": 1855,
+      "sha256": "daeef48aef17924cd121c12aed7b3680c07bd462c8ff04f8adecd431cfaef8a5"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E0_f0/test/summary.json",
+      "size_bytes": 1855,
+      "sha256": "3e5602119031c5c78fee335381c1254a6dc6cfd8e46c57eb972cf7596121ac93"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E0_f0/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "f62f6123afa882247ff893ca13450dd7b7d4ae44394bdf227fb887b9fc801911"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E0_f0/validation/summary.json",
+      "size_bytes": 1860,
+      "sha256": "7f8235af855da9d1aadabfcd4d0a125bc3a615289f93a1e23d92fa8a974caf08"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E1_f0/test/summary.json",
+      "size_bytes": 1853,
+      "sha256": "142d891e8d8cf64eb43f90bc1908243b468f10bf81a11ed26b47355ff2069f90"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E1_f0/train/summary.json",
+      "size_bytes": 1855,
+      "sha256": "feb17269a14340658bfdda8c236e9a4b4280b28b8d4d33087dd4b8bfdf2ab3b2"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/bear_2022_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/bear_2022_E1_f0/validation/summary.json",
+      "size_bytes": 1860,
+      "sha256": "0b4cc678228cda7efbfafee4c0c78e7276b853d68395ffc0ff7a00432e881952"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E0_f0/test/summary.json",
+      "size_bytes": 1855,
+      "sha256": "9d668164dc6b3b7697fd96b3eed4db6c89edf687198c51b3f7c23d8e5b5ff6e8"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E0_f0/train/summary.json",
+      "size_bytes": 1846,
+      "sha256": "b028aad456797cf895616cdacc36936812d86ae3e3289eb5dae7edafc3256813"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1857,
+      "sha256": "9adc0efd7c85eec3b0bdacfaec79e176885c0307928a8c8a1ac1d6f7c165d86c"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E1_f0/test/summary.json",
+      "size_bytes": 1851,
+      "sha256": "9878365728bf39169d4dae1af3782ee16d610c6539657e00104d39496bbf370f"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E1_f0/train/summary.json",
+      "size_bytes": 1853,
+      "sha256": "165ee4effe1b440bb6bd6a3af5f97cfeb0eec569161bc9c113cd324e977ea0ea"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/crash_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/crash_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1857,
+      "sha256": "d8e4c46ac3a261203207935e7890f14e47dc2c2f53c6ae942d00c59a47f246cd"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E0_f0/test/summary.json",
+      "size_bytes": 1849,
+      "sha256": "eeed6d2e86cf89fa569afd6404e7e3f2292712af484acbfbd140b433d69c8f73"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E0_f0/train/summary.json",
+      "size_bytes": 1858,
+      "sha256": "8f4483cd0ae00356b740a1958afcbf11b976e14ca732f431715eb9e1ae7bbdc9"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1859,
+      "sha256": "89fdc3c4fe3e05d8b7f127b299bce61157b83c9104ba6e8d30d999fa868bf9de"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E1_f0/test/summary.json",
+      "size_bytes": 1850,
+      "sha256": "cfe8bebf90f72f76184f233065332ce68bc50705086e2e6ddd761e1d600eb8b3"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E1_f0/train/summary.json",
+      "size_bytes": 1846,
+      "sha256": "f17ad6c56ea3b48c4aa217b7747c29185a5f44a17d32bce7c7eaf8ad2718413d"
+    },
+    {
+      "tracked_path": "runs/lambda_0p2/generation/rebound_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p2/generation/rebound_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1856,
+      "sha256": "e4cf094a4b1973b30cb199069daa8573d4bfeebe1b33a080df1c7c8faae1e2cc"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/train/model.pt",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/train/model.pt",
+      "size_bytes": 1290957,
+      "sha256": "5a8fa1b9f24959504ee5e30b12c06a6ad3e80f4da1d71e82701ca74d9a375ca7"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/train/metadata.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/train/metadata.json",
+      "size_bytes": 7061,
+      "sha256": "5cd31d6242b121ee4b28a08c7a62da77b368eba8a224db4419c255d55e2714b1"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/train/training.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/train/training.csv",
+      "size_bytes": 5187,
+      "sha256": "06d77d7af5f89ce31b249f9375e8d1fe484911e16077558de907fda4a037eab2"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/train/train_conditions.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/train/train_conditions.csv",
+      "size_bytes": 131909,
+      "sha256": "f22adba056d0e62c3492e8a72b0150551e3275e5e686fbb15192435e6b8f6e99"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/manifest.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/manifest.json",
+      "size_bytes": 55976,
+      "sha256": "1e7bf889da05d3456750a21c4f2569f448fc0db3bb464abf050d4b29613fea7f"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/forecasts.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/forecasts.csv",
+      "size_bytes": 3815,
+      "sha256": "dc642e42703ceb3d095d6358ecfdf62a6405ffb226f74584a0b8e025835b8794"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/generation_summary.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/generation_summary.csv",
+      "size_bytes": 3036,
+      "sha256": "5cdb3c2fc8cde9061a5e039621373e02813dfa86007cbfc46fecd210298cc0ea"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/audit.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/audit.json",
+      "size_bytes": 5867,
+      "sha256": "65d0b9fb048e6aaf86634706ceeeffc2447ce4f2380191976775ecefe1fa7b51"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/execution.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/execution.json",
+      "size_bytes": 657,
+      "sha256": "6a0ec9e7fe63d4a9670da7f1d9538c54cbcc08d306e482a65ee56e0145f5ea87"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/initialization.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/initialization.json",
+      "size_bytes": 221,
+      "sha256": "a973ee7d2299a40580b51f6bc794cf88ec277773951cbe5166931b836a2ed47b"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/training_timing.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/training_timing.json",
+      "size_bytes": 292,
+      "sha256": "c81895953ef154ff5c3db29efd9aa8db124fd3d3f9a43f2a637ed1393f662a7f"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/H_historical/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/H_historical/test/summary.json",
+      "size_bytes": 1849,
+      "sha256": "9a23491fe249bd93a1db201f8037df098578dfc4da8232765036a5a22c81a2ce"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/H_historical/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/H_historical/train/summary.json",
+      "size_bytes": 1831,
+      "sha256": "4971009a0f4fa2945118018e0cbfc9168150e07f517b1dd8d72ee3040f86e2cc"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/H_historical/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/H_historical/validation/summary.json",
+      "size_bytes": 1855,
+      "sha256": "d93f971e6f68acffa8740ececa4b387db4606eb1c977f81e22a66e7ac1f9ddc3"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E0_f0/test/summary.json",
+      "size_bytes": 1839,
+      "sha256": "907dcb675742f6bfbac3b4d14c44715820a50c098b6819c2179709a738788ff9"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E0_f0/train/summary.json",
+      "size_bytes": 1859,
+      "sha256": "4b8a6726740f0b12b288cb5bb20b77e9f4fcea709747d1fb146ffa61f9f7958e"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E0_f0/validation/summary.json",
+      "size_bytes": 1854,
+      "sha256": "2915641c20c978670374af45e201d812ca4243ab10524b5da9e833f9e1be5134"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E1_f0/test/summary.json",
+      "size_bytes": 1853,
+      "sha256": "de45aa0c50a2dd1ef1c47eeb55d6a58c8305f96596503950ccabc5aa182599ee"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E1_f0/train/summary.json",
+      "size_bytes": 1844,
+      "sha256": "e149282784e7a328e53c49d24f22729a9fe09aa9dc0fd736bd00823b136038aa"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/bear_2022_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/bear_2022_E1_f0/validation/summary.json",
+      "size_bytes": 1857,
+      "sha256": "cadde4a9fe1dc1ac7f1a8c9e9d0b007cd1689ebe1bff1aa4b6a882bd8483c0e7"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E0_f0/test/summary.json",
+      "size_bytes": 1854,
+      "sha256": "62ba59ab7a267efa8bbc9d0543297292829c5ba786306f7bfd7a0f0c1d88dd44"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E0_f0/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "34aed70805ad6e320e753e3bf59414aa45a92c3686a784c9e12c9bf84cd744d1"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1859,
+      "sha256": "d4df64a048878ad52314d23df9d15b45962eb36971b20f11ce9dc0ec5715c892"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E1_f0/test/summary.json",
+      "size_bytes": 1852,
+      "sha256": "725552d33c76aa708fea5c1a63d15a4bffc3c2c0038a4cd09dd76232bbc371f6"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E1_f0/train/summary.json",
+      "size_bytes": 1858,
+      "sha256": "af5107a357aa7f57ee46a96c8f5bf710714275d5e161f717b7b1312dac5b2f0a"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/crash_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/crash_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1857,
+      "sha256": "df557ee7e47119cd599f2dc4c84edbd95322f93728f948a6ca0d1ff9dbe97c20"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E0_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E0_f0/test/summary.json",
+      "size_bytes": 1851,
+      "sha256": "898e20fd71dbd94d66cf92c23206535813aebe946ab544ef98c693ac550fa4e0"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E0_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E0_f0/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "550eeb79a3e37becde00adfab6de6776e80a1ae3cea9739e1aeb5286d8a500f9"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E0_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1856,
+      "sha256": "f20cf24df300634484bf2f308463f9180cfbf85a5193d84c426b7041a25507cb"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E1_f0/test/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E1_f0/test/summary.json",
+      "size_bytes": 1854,
+      "sha256": "a72b2d28fecb98354da81bc01fb3f82cfb342c3fb13f284324413fc7ece5e9b9"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E1_f0/train/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E1_f0/train/summary.json",
+      "size_bytes": 1859,
+      "sha256": "0db702603db6030378dba317a785a75f8132b461a99e2e5b0964bd009b922352"
+    },
+    {
+      "tracked_path": "runs/lambda_0p5/generation/rebound_2020_E1_f0/validation/summary.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/lambda_0p5/generation/rebound_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1860,
+      "sha256": "5d58c198ad0d552a87455a437909f64ad82d1b01de3c501c62012b843fc19d9d"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/train/model.pt",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/train/model.pt",
+      "size_bytes": 1290957,
+      "sha256": "b0dc790497a88e7476d5d35084c09985ef458e865cee4898841e9e24c26a77fe"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/train/metadata.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/train/metadata.json",
+      "size_bytes": 7033,
+      "sha256": "8ffd6e853919bfc5d9129d3559a9b519e5821efbbdf40d605e20ed056fcb722e"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/train/training.csv",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/train/training.csv",
+      "size_bytes": 5196,
+      "sha256": "84dffbcb61c4b30c3d37d4765fb5f4db5dba5d1ee9a94083ed78e6bcff542170"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/train/train_conditions.csv",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/train/train_conditions.csv",
+      "size_bytes": 131909,
+      "sha256": "f22adba056d0e62c3492e8a72b0150551e3275e5e686fbb15192435e6b8f6e99"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/manifest.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/manifest.json",
+      "size_bytes": 55297,
+      "sha256": "6bde5ebc791d54850939f97cc2d242fc80e9dda7fb40df6d8b2fb79720cb0d27"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/forecasts.csv",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/forecasts.csv",
+      "size_bytes": 3815,
+      "sha256": "dc642e42703ceb3d095d6358ecfdf62a6405ffb226f74584a0b8e025835b8794"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/generation_summary.csv",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/generation_summary.csv",
+      "size_bytes": 3162,
+      "sha256": "29b6331a600d87b7fb3a3545f98b2d4d0bed1163e05ded278b5007bbb22e074f"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/audit.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/audit.json",
+      "size_bytes": 5815,
+      "sha256": "a784bb1ca2d23dd1fed520d594325f1bbbeef6ef41762bd487949446b7c0c617"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/execution.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/execution.json",
+      "size_bytes": 685,
+      "sha256": "6ac082d3eaa565f2264465086ed0b9e434417d5c91e4f26cc598a64d3a6b6244"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/initialization.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/initialization.json",
+      "size_bytes": 221,
+      "sha256": "a973ee7d2299a40580b51f6bc794cf88ec277773951cbe5166931b836a2ed47b"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/training_timing.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/training_timing.json",
+      "size_bytes": 293,
+      "sha256": "b28054d382a03c4aeb204582ee4fe22769342c4d2986bfdbddedcf75554b57b8"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/H_historical/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/H_historical/test/summary.json",
+      "size_bytes": 1848,
+      "sha256": "1f4648bea5515675f0e9b5070339f5691cc3586aaa434eefcd8fa5306e3651a3"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/H_historical/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/H_historical/train/summary.json",
+      "size_bytes": 1857,
+      "sha256": "9d1875af7c71c43c4f8fe9da9a621812a74ddfbdf622c1e14e0c4df884d97df4"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/H_historical/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/H_historical/validation/summary.json",
+      "size_bytes": 1856,
+      "sha256": "48366545052342459e299d591fe1921459a921427c7bbed79e9f1756547ba44c"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E0_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E0_f0/test/summary.json",
+      "size_bytes": 1840,
+      "sha256": "1a53a31a20ef669750d4385eb61317ffa99fcfa17793bc79777479c42d2cc4f1"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E0_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E0_f0/train/summary.json",
+      "size_bytes": 1832,
+      "sha256": "85a131c9cf14078b071695ce85e53ad7fb099bab2c9efcefcc37ab4b13073c6e"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E0_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E0_f0/validation/summary.json",
+      "size_bytes": 1860,
+      "sha256": "b33d2cadd6c1cfcc16e4fc28600cc31e9ee0ef5248e17773155c01d37fd1e8b9"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E1_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E1_f0/test/summary.json",
+      "size_bytes": 1852,
+      "sha256": "2984d4667a9b7834526fd25c4674e8d912d9c67f46649b436ee2eb98d3029dd2"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E1_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E1_f0/train/summary.json",
+      "size_bytes": 1849,
+      "sha256": "097fb6fbcc5b4bc36205a0050e8867a578b629a97acfadcb82050766b481187a"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/bear_2022_E1_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/bear_2022_E1_f0/validation/summary.json",
+      "size_bytes": 1858,
+      "sha256": "e2bf1c4ef8c2652a3a6c54daa8fc2be99a697ce737672022d0ebf3dda2af31ab"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E0_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E0_f0/test/summary.json",
+      "size_bytes": 1825,
+      "sha256": "2e00967b6e666c4c404863af676d4ad84641446b292f9b5838b87f6111dadedf"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E0_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E0_f0/train/summary.json",
+      "size_bytes": 1855,
+      "sha256": "daefcbcea16d056702ff3e95295aa5dd360eeeca6cdb176619ecbfb733e5804f"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E0_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1831,
+      "sha256": "a29e1cf28c0c5b0a03c17ec4d49b74b719bd503a85670220f9102e0b69fee98e"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E1_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E1_f0/test/summary.json",
+      "size_bytes": 1595,
+      "sha256": "9e68b38b6faf03a8aac0b6eafda04bed893e45f54bb832d16de07b934bcdbbf4"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E1_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E1_f0/train/summary.json",
+      "size_bytes": 1845,
+      "sha256": "4a115054fc0bdcd070fe76f5d5b7557c3b5cb6b6bf0aad386359e39a87dd7f9e"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/crash_2020_E1_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/crash_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1601,
+      "sha256": "810ea7f2082cdaa6e6ffc241ecf7eaca9df4dd65a6fddba84df32806a6a21437"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E0_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E0_f0/test/summary.json",
+      "size_bytes": 1849,
+      "sha256": "612bec697336af6b91c0d741ca2748c0d0925a2d7862fc46f33629a38fb1ec9b"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E0_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E0_f0/train/summary.json",
+      "size_bytes": 1855,
+      "sha256": "276f41fbd05472351806652128613d7bfd1929fd417ade07288f018b6442170c"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E0_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E0_f0/validation/summary.json",
+      "size_bytes": 1858,
+      "sha256": "fa97040cb40c4b97217bbdd4d9784d2f072903209855c347be9a3b34fab1115c"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E1_f0/test/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E1_f0/test/summary.json",
+      "size_bytes": 1853,
+      "sha256": "28be59ac02f331680aa23d63f65c34407697ef6bbc4e27d5aa1e14a0d3131efa"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E1_f0/train/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E1_f0/train/summary.json",
+      "size_bytes": 1859,
+      "sha256": "4d75ed07040a2e7099faf380e0fe13f80acd9c828d257fe5d0332a9694a06f25"
+    },
+    {
+      "tracked_path": "runs/lambda_1p0/generation/rebound_2020_E1_f0/validation/summary.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_1p0/generation/rebound_2020_E1_f0/validation/summary.json",
+      "size_bytes": 1861,
+      "sha256": "c1818b5ac0c447176bd35281e6a9a69cf6046532a883e8564f61db4fc211e9f4"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/REPORT.md",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/REPORT.md",
+      "size_bytes": 11782,
+      "sha256": "f2c2b2e1c478b897a545fcd3fe64f4e5ac93f32f4572fdd35a40b45fdc9f8ffd"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/aggregate_by_split.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/aggregate_by_split.csv",
+      "size_bytes": 1319,
+      "sha256": "100200b6eff3c4437ab462a83bce5d27f7d660d120622dbe243c0dc938a3a5bd"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/comparison_audit.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/comparison_audit.json",
+      "size_bytes": 12191,
+      "sha256": "6e725efe5810556cb2ef0fb11485247e1ff33041c6762ddc5b35bc05ebbdbc48"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/files.sha256.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/files.sha256.json",
+      "size_bytes": 1893,
+      "sha256": "dc1a9f80750b77aef2f79a3d95b06a34d64ea8d121509cd0f7a341ecc92a21a2"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/findings.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/findings.json",
+      "size_bytes": 1476,
+      "sha256": "fdc479773f2223b98ff5838df543594f183fcd85d3d524f06999b1084a76403d"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/joint_hit_rates.png",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/joint_hit_rates.png",
+      "size_bytes": 205651,
+      "sha256": "a19e76315d674ba85121af0e4750a00644e265bcf47afb69cc37f112bd439605"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/models.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/models.csv",
+      "size_bytes": 639,
+      "sha256": "fe45f694485a08f30267a7382aa8f283ec66deee31c4c47e3dff44ce04765d59"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/overall_summary.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/overall_summary.csv",
+      "size_bytes": 327,
+      "sha256": "1516592b1fd0263850e54698a63a0a05e75728a08d5736fb7d23a0dfbad85e2b"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/quality_metrics.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/quality_metrics.csv",
+      "size_bytes": 74272,
+      "sha256": "0faa3cb54739adb5aac0b6f96bb8eba5c31ef1b2f572888ae402e555ec6aef63"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/repair_and_shape_diversity.png",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/repair_and_shape_diversity.png",
+      "size_bytes": 116640,
+      "sha256": "9f5e841fc31ae8fb33c432fb182a0ec7c089147325518c22ecbafbf2cfca8483"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/scatter_train_E0.png",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/scatter_train_E0.png",
+      "size_bytes": 781236,
+      "sha256": "3e14a2029c4e5d4421be82b2c3b55af54827fb69a8ca43211a5e50d647fce41c"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/shape_pairs.csv",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/shape_pairs.csv",
+      "size_bytes": 8208763,
+      "sha256": "66076f5c966273fc3da81bd935bf4cb070e77c07662475d65e81ec3ef0ec65db"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/tests.json",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/tests.json",
+      "size_bytes": 454,
+      "sha256": "7f5032a902fe32ce16638ba8464d83b34ad7b72cad5e6d5fe0027dd4dd9077d6"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p2_0p5/validation_learning_curves.png",
+      "original_path": "/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot/loss_ablation_20261115/comparison/validation_learning_curves.png",
+      "size_bytes": 123505,
+      "sha256": "4603015460bde7baede8b0a64c24c8c9d3182102ededf604d7909baa97c3e43d"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/run_lambda_1p0.py",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/run_lambda_1p0.py",
+      "size_bytes": 2282,
+      "sha256": "babbae5dadaccfe35a77a54ac7a10736037d904c960a34ec2ed3fa24e0dac082"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/plot_three_lambdas.py",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/plot_three_lambdas.py",
+      "size_bytes": 5945,
+      "sha256": "e26d95b6f54ace66e4e50dfb4c4b4b09a85ba1cc3e8db72e0c633a70a7f4d0d6"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/run_tmux.sh",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/run_tmux.sh",
+      "size_bytes": 532,
+      "sha256": "25f812ebddfa6e416a482519eaed46de3ff1984d104cea80e49211e5cf182979"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/pipeline_status.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/pipeline_status.json",
+      "size_bytes": 1374,
+      "sha256": "9afe89f7769d00ceae858ee4969e16d02683a177f72881ec1f4303dfcde8eced"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/comparison.csv",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/comparison.csv",
+      "size_bytes": 3369,
+      "sha256": "4266089d3fa314b05aa931fa4b6b1fb3c8aed8bfad078767beb7c203bbc01d56"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/comparison_audit.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/comparison_audit.json",
+      "size_bytes": 467,
+      "sha256": "b68b07411ef660a200ccf3dd8ce9a83e3f3a6496609b164935a6f508f4990adc"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/sources.sha256.json",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/sources.sha256.json",
+      "size_bytes": 5565,
+      "sha256": "b2383406f095682eaafe28540c2c75749fda49d68fae20326821e2a36fae2aef"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/lambda_0p1_0p5_1p0_E0_train.png",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_0p1_0p5_1p0_E0_train.png",
+      "size_bytes": 1173586,
+      "sha256": "0a02cdd96c039f354d3c8616e331449a2d88fc43a483069e849f0530359fb532"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/lambda_0p1_0p5_1p0_E0_validation.png",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_0p1_0p5_1p0_E0_validation.png",
+      "size_bytes": 1007816,
+      "sha256": "35a79499a5324c6fb832e64335110216d693a88217f01805e3423e2398cbf8c5"
+    },
+    {
+      "tracked_path": "comparisons/lambda_0p1_0p5_1p0/lambda_0p1_0p5_1p0_E0_test.png",
+      "original_path": "/mnt/sda/cwei1213/timediff_finrl/lambda_extension_20261116/lambda_0p1_0p5_1p0_E0_test.png",
+      "size_bytes": 1005439,
+      "sha256": "ab714fd2f950332b69b966f9533978b88fdd2def67d8c4b1dd9fa19fc9791cec"
+    }
+  ]
+}

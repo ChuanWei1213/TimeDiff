@@ -1,0 +1,185 @@
+<section id="scenario-scatter-view" aria-label="各條件生成資料的報酬與波動率散布圖">
+  <h3>條件生成散布圖</h3>
+  <div class="viz-controls">
+    <label class="form-label" for="scenario-scatter-condition">條件
+      <select class="form-select" id="scenario-scatter-condition" disabled></select>
+    </label>
+    <label class="form-label" for="scenario-scatter-split">資料池
+      <select class="form-select" id="scenario-scatter-split" disabled></select>
+    </label>
+    <label class="form-label" for="scenario-scatter-history" id="scenario-scatter-history-label" hidden>H 歷史條件 ID
+      <select class="form-select" id="scenario-scatter-history" disabled></select>
+    </label>
+  </div>
+  <div id="scenario-scatter-counts" class="tabular-nums text-small" aria-live="polite">載入資料中…</div>
+  <div id="scenario-scatter-target" class="tabular-nums text-small"></div>
+  <div id="scenario-scatter-plot" role="img" aria-label="橫軸為21日組合報酬率，縱軸為年化波動率。星號標示目標，橘框為各軸相對目標正負20%的生成允許範圍。"></div>
+  <script type="application/json" id="scenario-scatter-meta">__SCATTER_METADATA__</script>
+  <script type="application/octet-stream" id="scenario-scatter-payload">__SCATTER_PAYLOAD__</script>
+</section>
+<style>
+  #scenario-scatter-view { display: grid; gap: calc(var(--font-size-base) * .65); min-width: 0; }
+  #scenario-scatter-view #scenario-scatter-plot { width: 100%; min-width: 0; height: 470px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+(async () => {
+  const root = document.getElementById("scenario-scatter-view");
+  const field = root.querySelector("#scenario-scatter-condition");
+  const split = root.querySelector("#scenario-scatter-split");
+  const history = root.querySelector("#scenario-scatter-history");
+  const historyLabel = root.querySelector("#scenario-scatter-history-label");
+  const counts = root.querySelector("#scenario-scatter-counts");
+  const targetText = root.querySelector("#scenario-scatter-target");
+  const chart = root.querySelector("#scenario-scatter-plot");
+  try {
+    const meta = JSON.parse(root.querySelector("#scenario-scatter-meta").textContent);
+    const zipped = Uint8Array.from(atob(root.querySelector("#scenario-scatter-payload").textContent.trim()), c => c.charCodeAt(0));
+    const buffer = await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    const raw = new Uint8Array(buffer);
+    const cache = new Map();
+    const percent = x => (x * 100).toLocaleString("zh-TW", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%";
+    const numeric = x => x.toLocaleString("zh-TW");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function decode(d) {
+      if (d.kind === "u8") return Array.from(raw.subarray(d.offset, d.offset + d.count));
+      if (d.kind === "i32") {
+        const view = new DataView(buffer, d.offset, d.count * 4);
+        return Array.from({length: d.count}, (_, i) => view.getInt32(i * 4, true));
+      }
+      const shuffled = raw.subarray(d.offset, d.offset + d.count * 8);
+      const plain = new Uint8Array(d.count * 8);
+      for (let byte = 0; byte < 8; byte++) {
+        for (let i = 0; i < d.count; i++) plain[i * 8 + byte] = shuffled[byte * d.count + i];
+      }
+      const view = new DataView(plain.buffer);
+      return Array.from({length: d.count}, (_, i) => view.getFloat64(i * 8, true));
+    }
+    function data() {
+      const key = field.value + "/" + split.value;
+      if (cache.has(key)) return cache.get(key);
+      const source = meta.cohorts[key];
+      const d = {n: source.n, requested: source.requested, values: decode(source.values), status: decode(source.status), target: source.target};
+      if (source.source) {
+        d.source = decode(source.source);
+        d.targets = decode(source.targets);
+        d.groups = new Map();
+        d.source.forEach((id, i) => { if (!d.groups.has(id)) d.groups.set(id, []); d.groups.get(id).push(i); });
+      }
+      cache.set(key, d);
+      return d;
+    }
+    function color(token) {
+      const probe = document.createElement("span");
+      probe.style.color = "var(" + token + ")";
+      root.appendChild(probe);
+      const resolved = getComputedStyle(probe).color;
+      probe.remove();
+      return resolved;
+    }
+    function alpha(c, opacity) {
+      const values = c.match(/[\d.]+/g);
+      return values && values.length >= 3 ? "rgba(" + values.slice(0, 3).join(",") + "," + opacity + ")" : c;
+    }
+    function rebuildHistory(preferred) {
+      const d = data();
+      historyLabel.hidden = !d.source;
+      history.disabled = !d.source;
+      if (!d.source) return;
+      history.replaceChildren();
+      for (const id of Array.from(d.groups.keys()).sort((a, b) => a - b)) {
+        const indices = d.groups.get(id);
+        const i = indices[0];
+        history.add(new Option("ID " + id + "｜R " + percent(d.targets[i * 2]) + "｜σ " + percent(d.targets[i * 2 + 1]) + "｜" + indices.length + " 條", String(id)));
+      }
+      const keepId = d.source[d.status.indexOf(2)];
+      const candidate = preferred !== undefined && d.groups.has(Number(preferred)) ? preferred : (keepId === undefined ? history.options[0].value : keepId);
+      history.value = String(candidate);
+    }
+    function selected() {
+      const d = data();
+      const indices = d.source ? d.groups.get(Number(history.value)) : Array.from({length: d.n}, (_, i) => i);
+      const i = indices[0];
+      const target = d.source ? [d.targets[i * 2], d.targets[i * 2 + 1]] : d.target;
+      return {d, indices, target};
+    }
+    function saveState() {
+      const selection = {condition: field.value, split: split.value, historicalCondition: historyLabel.hidden ? null : history.value};
+      if (window.openai && window.openai.setWidgetState) {
+        window.openai.setWidgetState({modelContent: {selection}, privateContent: {selection}}).catch(() => {});
+      }
+    }
+    function domain(indices, d, lo, hi) {
+      const xs = [lo[0], hi[0]], ys = [lo[1], hi[1]];
+      indices.forEach(i => { xs.push(d.values[i * 2]); ys.push(d.values[i * 2 + 1]); });
+      const lowX = Math.min(...xs), highX = Math.max(...xs), lowY = Math.min(...ys), highY = Math.max(...ys);
+      const marginX = Math.max(highX - lowX, .001) * .07, marginY = Math.max(highY - lowY, .001) * .07;
+      return [[lowX - marginX, highX + marginX], [Math.max(0, lowY - marginY), highY + marginY]];
+    }
+    async function render(persist = false) {
+      const {d, indices, target} = selected();
+      const lo = [Math.max(-1 + Number.EPSILON, target[0] - meta.tolerance * Math.abs(target[0])), Math.max(0, target[1] - meta.tolerance * Math.abs(target[1]))];
+      const hi = target.map(x => x + meta.tolerance * Math.abs(x));
+      const colors = {kept: color("--viz-series-1"), target: color("--viz-series-2"), unused: color("--viz-series-3"), muted: color("--muted-foreground"), text: color("--foreground"), border: color("--border")};
+      const traces = [];
+      const groups = [
+        {code: 0, name: "未命中／價格不合法", color: colors.muted, symbol: "circle", opacity: .28, size: 5},
+        {code: 1, name: "命中但未保留", color: colors.unused, symbol: "circle-open", opacity: .55, size: 5},
+        {code: 2, name: "保留路徑", color: colors.kept, symbol: "circle", opacity: .8, size: 6}
+      ];
+      for (const g of groups) {
+        const rows = indices.filter(i => d.status[i] === g.code);
+        traces.push({type: "scatter", mode: "markers", name: g.name, x: rows.map(i => d.values[i * 2]), y: rows.map(i => d.values[i * 2 + 1]),
+          ids: rows.map(i => field.value + "/" + split.value + "/" + i), customdata: rows,
+          marker: {color: g.color, symbol: g.symbol, opacity: g.opacity, size: g.size, line: {width: g.code === 1 ? 1 : 0}},
+          hovertemplate: "候選 %{customdata}<br>21 日報酬 %{x:.6%}<br>年化波動 %{y:.6%}<extra>" + g.name + "</extra>"});
+      }
+      traces.push({type: "scatter", mode: "markers", name: "預測目標", x: [target[0]], y: [target[1]], marker: {color: colors.target, symbol: "star", size: 16},
+        hovertemplate: "目標報酬 %{x:.6%}<br>目標年化波動 %{y:.6%}<extra>預測目標</extra>"});
+      const ranges = d.source ? domain(indices, d, lo, hi) : meta.domains[field.value];
+      const nKept = indices.filter(i => d.status[i] === 2).length;
+      const nHit = indices.filter(i => d.status[i] >= 1).length;
+      counts.textContent = meta.labels[field.value] + "｜" + meta.splits[split.value] + (d.source ? "｜歷史條件 ID " + history.value : "") + "｜候選 " + numeric(indices.length) + "，命中 " + numeric(nHit) + "，保留 " + numeric(nKept);
+      targetText.textContent = "目標 R " + percent(target[0]) + "、σ " + percent(target[1]) + "｜允許 R [" + percent(lo[0]) + ", " + percent(hi[0]) + "]、σ [" + percent(lo[1]) + ", " + percent(hi[1]) + "]";
+      const layout = {
+        autosize: true, height: 470, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: {color: colors.text, family: "system-ui, sans-serif", size: 12},
+        margin: {l: 66, r: 25, t: 25, b: 100},
+        xaxis: {title: {text: "21 日組合報酬率", standoff: 12}, range: ranges[0], tickformat: ".0%", gridcolor: alpha(colors.border, .5), zerolinecolor: colors.border, automargin: true},
+        yaxis: {title: {text: "年化波動率", standoff: 10}, range: ranges[1], tickformat: ".0%", gridcolor: alpha(colors.border, .5), zerolinecolor: colors.border, automargin: true},
+        legend: {orientation: "h", x: 0, y: -.22, font: {size: 11}},
+        shapes: [{type: "rect", x0: lo[0], x1: hi[0], y0: lo[1], y1: hi[1], fillcolor: alpha(colors.target, .07), line: {color: colors.target, width: 1.5, dash: "dash"}, name: "允許範圍（各軸 ±20%）", showlegend: true, layer: "below"}],
+        transition: {duration: reduced.matches ? 0 : 150}, hovermode: "closest"
+      };
+      await Plotly.react(chart, traces, layout, {responsive: true, displayModeBar: false, scrollZoom: false});
+      root.dataset.renderedCandidates = String(indices.length);
+      root.dataset.targetReturn = String(target[0]);
+      root.dataset.targetVolatility = String(target[1]);
+      if (persist) saveState();
+    }
+    for (const id of meta.ids) field.add(new Option(meta.labels[id], id));
+    for (const [id, name] of Object.entries(meta.splits)) split.add(new Option(name, id));
+    function restore(state) {
+      const selection = state && ((state.privateContent && state.privateContent.selection) || (state.modelContent && state.modelContent.selection) || state.selection);
+      if (selection && meta.ids.includes(selection.condition)) field.value = selection.condition;
+      if (selection && meta.splits[selection.split]) split.value = selection.split;
+      rebuildHistory(selection && selection.historicalCondition);
+    }
+    restore(window.openai && window.openai.widgetState);
+    field.disabled = false;
+    split.disabled = false;
+    field.addEventListener("change", () => { rebuildHistory(); render(true); });
+    split.addEventListener("change", () => { rebuildHistory(history.value); render(true); });
+    history.addEventListener("change", () => render(true));
+    window.addEventListener("openai:set_globals", event => { restore(event.detail && event.detail.globals && event.detail.globals.widgetState); render(); });
+    let pending;
+    new MutationObserver(() => { clearTimeout(pending); pending = setTimeout(() => render(), 80); }).observe(document.documentElement, {attributes: true, attributeFilter: ["class", "style", "data-theme"]});
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render());
+    await render();
+  } catch (error) {
+    counts.textContent = "散布圖載入失敗：" + error.message;
+    counts.setAttribute("role", "alert");
+    console.error(error);
+  }
+})();
+</script>

@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "split": "test",
+  "requested": 200,
+  "candidate_limit": 1000,
+  "generated": 1000,
+  "condition_hits_before_selection": 420,
+  "condition_hit_rate_before_selection": 0.42,
+  "valid_condition_hit_count": 420,
+  "retained": 200,
+  "retained_fraction_of_candidates": 0.2,
+  "quota_fulfillment": 1.0,
+  "invalid_price_or_feature_count": 0,
+  "historical_empirical_conditions": false,
+  "high_repair_fraction_all": 0.16692857142857143,
+  "low_repair_fraction_all": 0.21816190476190475,
+  "high_repair_fraction_retained": 0.16942857142857143,
+  "low_repair_fraction_retained": 0.2174047619047619,
+  "mean_pairwise_correlation_all": 0.20684145369438214,
+  "mean_pairwise_correlation_retained": 0.19632612748854902,
+  "mean_pairwise_correlation_paired_real": 0.32559436906163863,
+  "correlation_comparison_scope": "descriptive paired background reference, not an acceptance threshold",
+  "diversity": {
+    "n_paths": 200,
+    "n_unique_backgrounds": 120,
+    "max_retained_per_background": 4,
+    "exact_duplicate_fraction": 0.0,
+    "within_background_rmse_median": 1.467377362083945,
+    "within_background_pair_count": 80,
+    "paired_real_future_copy_count_at_1e_minus_7": 0
+  },
+  "selection_reason_counts": {
+    "condition_or_price_failure": 580,
+    "retained": 200,
+    "quota_already_reached": 220
+  },
+  "timings_seconds": {
+    "diffusion_inference": 1.2107698023319244,
+    "saving": 0.2655317885801196,
+    "total": 1.7020695405080914
+  },
+  "ohlc_scope": "source and model have close/high/low only; open is not modeled",
+  "artifacts_sha256": {
+    "candidates.csv": "555606c7a19e424b0411902802566d4a0e2391338050aa88374161e752491431",
+    "candidates.npz": "b1542c827c4cd6be070f4dc6e0985a75b13469700d1639e4da567318216ce8a1",
+    "paths.npz": "02343e4fe4bf8cf371378e1719ce9540b5691485f01c53ad5400cd7875e8b8f2"
+  }
+}

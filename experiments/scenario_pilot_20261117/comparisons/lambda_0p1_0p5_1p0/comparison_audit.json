@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "versions": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "scenarios": [
+    "crash_2020",
+    "rebound_2020",
+    "bear_2022"
+  ],
+  "splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "matched_candidates_backgrounds_targets": true,
+  "candidate_rows_checked": 54000,
+  "all_retained_pass_joint_gate": true,
+  "axis_limits": "each scenario row uses all candidate values from all three models; no cropped outliers",
+  "report_edited": false
+}

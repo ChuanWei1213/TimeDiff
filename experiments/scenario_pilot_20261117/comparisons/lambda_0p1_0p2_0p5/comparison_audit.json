@@ -1,0 +1,483 @@
+{
+  "status": "passed",
+  "models": 3,
+  "cohorts": 63,
+  "candidates": 126000,
+  "initialization_of_new_models": {
+    "all_parameters_sha256": "0186d052e8417b691d3083ec9749b45c849294eafaa52b29cdaf2c1932593bf3",
+    "ar_parameters_sha256": "8afb10c0ffc103a9fbdca0024bcd7b0ff7f0f68be5c90bff7599942162df1287",
+    "parameter_count": 304513
+  },
+  "best_lambda_by_2018_condition_mse": 0.5,
+  "checks": [
+    "data/scalers/splits identical",
+    "original training config changed only output and lambda",
+    "frozen AR identical to baseline (worker checks)",
+    "all forecast/background files byte-identical",
+    "every candidate background/target/source index identical",
+    "all candidate statistics independently recalculated",
+    "saved hit flags independently recalculated",
+    "shape comparisons use the exact same candidate pairs before filtering",
+    "source candidate/checkpoint hashes verified"
+  ],
+  "alignment": [
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "H_historical",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "H_historical",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.1,
+      "forecast_id": "H_historical",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "H_historical",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "H_historical",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.2,
+      "forecast_id": "H_historical",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "H_historical",
+      "split": "train",
+      "candidates": 4000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "H_historical",
+      "split": "validation",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "crash_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "rebound_2020_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E0_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "bear_2022_E1_f0",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    },
+    {
+      "weight": 0.5,
+      "forecast_id": "H_historical",
+      "split": "test",
+      "candidates": 1000,
+      "paired_inputs_verified": true
+    }
+  ],
+  "selection_caveat": "exploratory after inspected baseline diagnostics; checkpoint selection uses only 2018 true conditions",
+  "source_files_sha256": {
+    "scripts/analyze_condition_loss_ablation.py": "28beaa47e6933e1f9f896837917979ee6abc91626381a6f9afd7853d04330e56",
+    "scripts/run_condition_loss_ablation.py": "08cfe2db748d27082105dfbdc011c0f7ae10448cac2dafb4650646868dd45f41",
+    "scripts/audit_scenario_generation.py": "f68c0210339f58ea7528e1e4b961be87d5b9b1baf760b99c96e0332cf6883cab",
+    "tests/test_condition_loss_analysis.py": "09b301dbfb1e6b390089a937ed0bd48bed9dce7477cd23aa597626f234cb22a0"
+  },
+  "independent_csv_aggregate_recheck": "passed for all three 42000-candidate populations",
+  "unit_tests_passed": 42,
+  "visual_review": {
+    "inspected": [
+      "joint_hit_rates.png",
+      "scatter_validation_E0.png",
+      "repair_and_shape_diversity.png"
+    ],
+    "result": "Targets, 20% gates, points, legends and axis units visible; no clipped labels."
+  }
+}

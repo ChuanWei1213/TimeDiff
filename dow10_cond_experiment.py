@@ -156,7 +156,10 @@ def train(cli):
     splits = split_windows(features, cli.target_start, cli.train_end, cli.val_end)
     # Scalers fit on TRAIN rows only (from the first train history row to train_end).
     first_row = splits["train"][0] - 63
-    fs = Scaler.fit(features.iloc[first_row:].loc[:cli.train_end, COLUMNS].to_numpy())
+    scaler_rows = features.iloc[first_row:].loc[:cli.train_end, COLUMNS]
+    if getattr(cli, "scaler_start", None):
+        scaler_rows = scaler_rows.loc[cli.scaler_start:]
+    fs = Scaler.fit(scaler_rows.to_numpy())
     raw_train_c = window_conditions(features[COLUMNS].to_numpy(), splits["train"])
     cs = Scaler.fit(raw_train_c)
     train_loader = DataLoader(Dow10Windows(features, splits["train"], fs, cs),
@@ -228,6 +231,8 @@ def train(cli):
         "split_windows": {k: len(v) for k, v in splits.items()},
         "data_sha256": hashlib.sha256(Path(cli.data).read_bytes()).hexdigest(),
         "seed": cli.seed, "best_step": best_step, "best_validation_condition_mse": best,
+        "feature_scaler_fit_start": str(scaler_rows.index[0].date()),
+        "feature_scaler_fit_end": str(scaler_rows.index[-1].date()),
     }
     torch.save({"state_dict": best_state, "metadata": meta}, out / "model.pt")
     (out / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -340,6 +345,7 @@ def main():
     t.add_argument("--target-start", default="2009-04-01")
     t.add_argument("--train-end", default="2017-12-31")
     t.add_argument("--val-end", default="2019-12-31")
+    t.add_argument("--scaler-start", default=None, help="Optional lower bound for feature-scaler fit rows")
     t.add_argument("--ar-steps", type=int, default=500)
     t.add_argument("--steps", type=int, default=2000)
     t.add_argument("--eval-every", type=int, default=100)
