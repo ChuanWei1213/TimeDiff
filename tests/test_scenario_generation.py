@@ -9,7 +9,7 @@ import torch
 from data_provider.dow10_cond import COLUMNS, CLOSE_INDICES, Scaler, load_features
 from scenario_generation import (
     SPLITS, background_pool, condition_hits, error_interval, generate_split,
-    integer_interval, known_floors, make_forecasts, select_candidates,
+    known_floors, make_forecasts, select_candidates,
 )
 
 
@@ -23,9 +23,6 @@ def test_error_denominator_sign_floor_and_legal_support():
     assert error_interval(.01, .2, .03)[0] < 0
     assert error_interval(.1, .2, .4, lower=0)[0] == 0
     assert error_interval(-.9, .2, 1, lower=np.nextafter(-1.,0.))[0] > -1
-    assert integer_interval(21) == (16, 26)
-    assert integer_interval(190) == (159, 237)
-    assert integer_interval(1) == (1, 6)
 
 
 def test_floor_is_absolute_of_simple_return_mean_and_is_causal():
@@ -52,17 +49,12 @@ def test_forecasts_do_not_shift_targets_and_e0_bypasses_all_errors():
         e0, e1 = (group.loc[group.setting == s].iloc[0] for s in ("E0", "E1"))
         assert e0.predicted_return == e0.actual_return
         assert e0.predicted_volatility == e0.actual_volatility
-        assert e0.activation_start == e0.nominal_event_start
-        assert e0.activation_last_inclusive == e0.nominal_event_end
         assert e0.condition_start == e1.condition_start
         assert e0.condition_end == e1.condition_end
         assert e1.return_lower <= e1.predicted_return <= e1.return_upper
         assert e1.volatility_lower <= e1.predicted_volatility <= e1.volatility_upper
-        assert e1.wait_lower <= e1.predicted_wait_days <= e1.wait_upper
-        release_i = features.index.get_loc(pd.Timestamp(e1.release_date))
-        start_i = features.index.get_loc(pd.Timestamp(e1.activation_start))
-        assert start_i - release_i == e1.predicted_wait_days
-    # Changing the realized market on activation dates must not relocate labels.
+        assert not any(c.startswith(("wait_", "duration_", "activation_", "allowed_buffer_"))
+                       or c in ("predicted_wait_days", "predicted_duration_days") for c in result.columns)
     assert (result.condition_days == 21).all()
 
 

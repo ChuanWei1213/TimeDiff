@@ -1,7 +1,7 @@
 """First-21-day TimeDiff scenario pilot. Does not train or evaluate RL.
 
-The event outcomes are oracle labels. Timing errors move only the activation
-calendar; the 21-day return/volatility labels always refer to the nominal window.
+The event outcomes are oracle labels. Analysts forecast only the 21-day
+return/volatility of the nominal window; event timing is not forecast.
 """
 import argparse
 from collections import Counter
@@ -57,11 +57,6 @@ def error_interval(x, epsilon, minimum, lower=-np.inf):
     return float(lo), float(hi)
 
 
-def integer_interval(x, epsilon=.2, minimum=5, lower=1):
-    lo, hi = error_interval(x, epsilon, minimum, lower)
-    return math.ceil(lo), math.floor(hi)
-
-
 def known_floors(features, release):
     rp = pd.Series(portfolio_log_returns(features[CLOSE_COLUMNS].to_numpy()), index=features.index)
     # Rolling calculations are causal and include only the release date's close.
@@ -76,7 +71,14 @@ def known_floors(features, release):
 CLOSE_COLUMNS = [COLUMNS[i] for i in CLOSE_INDICES]
 
 
-def make_forecasts(features, forecast_seed=0):
+SETTING_STREAM = {"E0": 0, "E1": 1, "E2": 1}  # E2 reuses the E1 draw, then flips the return sign
+
+
+def make_forecasts(features, forecast_seed=0, settings=("E0", "E1")):
+    """E0 exact; E1 return and volatility each within +/-20%; E2 = the same E1 draw
+    with the return direction reversed (wrong-direction analyst; volatility as E1).
+    Analysts forecast only the 21-day return and volatility of the nominal window;
+    event timing (wait, duration) is not forecast."""
     dates = features.index
     rows = []
     for event_index, (event, (start, end, expected_days)) in enumerate(EVENTS.items()):
@@ -87,27 +89,20 @@ def make_forecasts(features, forecast_seed=0):
         release = dates[release_i]
         actual = portfolio_statistics(features.iloc[first:first + PRED_LEN, CLOSE_INDICES].to_numpy())
         mr, mv = known_floors(features, release)
-        wait_bounds = integer_interval(21)
-        duration_bounds = integer_interval(expected_days)
-        for setting_index, setting in enumerate(("E0", "E1")):
+        for setting in settings:
             # Streams separated by event, forecast RNG, and generation RNG namespaces.
-            rng = np.random.default_rng(np.random.SeedSequence([forecast_seed, 10, event_index, setting_index]))
+            rng = np.random.default_rng(np.random.SeedSequence([forecast_seed, 10, event_index, SETTING_STREAM[setting]]))
             r_bounds = error_interval(actual[0], .2, mr, np.nextafter(-1., 0.))
             v_bounds = error_interval(actual[1], .2, mv, 0.)
             if setting == "E0":
                 predicted = actual.copy()
-                wait, duration = 21, expected_days
-                rb, vb, wb, db = (actual[0],)*2, (actual[1],)*2, (21,)*2, (expected_days,)*2
+                rb, vb = (actual[0],)*2, (actual[1],)*2
             else:
                 predicted = np.array([rng.uniform(*r_bounds), rng.uniform(*v_bounds)])
-                wait = int(rng.integers(wait_bounds[0], wait_bounds[1] + 1))
-                duration = int(rng.integers(duration_bounds[0], duration_bounds[1] + 1))
-                rb, vb, wb, db = r_bounds, v_bounds, wait_bounds, duration_bounds
-            active_first = release_i + wait
-            active_last = active_first + duration - 1
-            max_last = release_i + wait_bounds[1] + duration_bounds[1] - 1
-            if max_last >= len(dates):
-                raise ValueError("Data calendar cannot cover the complete allowed timing envelope")
+                rb, vb = r_bounds, v_bounds
+                if setting == "E2":
+                    predicted[0] = -predicted[0]
+                    rb = (-r_bounds[1], -r_bounds[0])
             rows.append({
                 "forecast_id": f"{event}_{setting}_f{forecast_seed}", "event": event,
                 "setting": setting, "forecast_seed": forecast_seed, "window_index": 0,
@@ -127,15 +122,6 @@ def make_forecasts(features, forecast_seed=0):
                 "return_relative_error_forecast_denominator": float(abs(predicted[0] - actual[0]) / abs(predicted[0])) if predicted[0] else None,
                 "volatility_relative_error_forecast_denominator": float(abs(predicted[1] - actual[1]) / abs(predicted[1])) if predicted[1] else None,
                 "return_direction_wrong": bool(actual[0] * predicted[0] < 0),
-                "wait_lower": wb[0], "wait_upper": wb[1], "predicted_wait_days": wait,
-                "duration_lower": db[0], "duration_upper": db[1], "predicted_duration_days": duration,
-                "activation_start": str(dates[active_first].date()),
-                "activation_last_inclusive": str(dates[active_last].date()),
-                "activation_end_exclusive": str(dates[active_last + 1].date()),
-                "first_update_date": str(dates[active_first + 21].date()),
-                "allowed_buffer_start": str(dates[release_i + wait_bounds[0]].date()),
-                "allowed_buffer_end": str(dates[max_last].date()),
-                "timing_changes_condition_dates": False,
                 "oracle_experiment": True,
             })
     return pd.DataFrame(rows)
@@ -351,7 +337,7 @@ def build_plan(cli):
         raise ValueError("Duplicate date/ticker price rows")
     if not features.index.is_unique or not features.index.is_monotonic_increasing:
         raise ValueError("Dates must be unique and increasing")
-    forecasts = make_forecasts(features, cli.forecast_seed)
+    forecasts = make_forecasts(features, cli.forecast_seed, cli.settings)
     pools = {split: background_pool(features, start, end) for split, (start,end,_) in SPLITS.items()}
     if any(len(pools[k]) < math.ceil(SPLITS[k][2]/20) for k in SPLITS):
         raise ValueError("Insufficient backgrounds under the 20 retained paths cap")
@@ -384,7 +370,7 @@ def run(cli):
         "forecast_floors_information_cutoff": "release-date close, 21 trading days before nominal start",
         "historical_control": "R/sigma joint empirical draw from 2005-2017; independent history draw from each split",
         "forecast_condition_policy": "one forecast per E0/E1/event; never redraw after generation failure",
-        "timing_policy": "activation and update calendar only; no reselection of condition market window",
+        "settings": list(cli.settings),
         "quality_thresholds_locked_utc": utcnow(),
         "batch_size": cli.batch_size, "device": cli.device,
         "versions": {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__},
@@ -399,12 +385,12 @@ def run(cli):
             "Backgrounds are disjoint by split with entire histories/futures within year ranges; overlapping windows within a split remain dependent.",
             "Only HLC is available. Open-price validity cannot be checked.",
             "Correlation and repair rates are diagnostic, with no unspecified rejection thresholds added.",
-            "Only the first 21-day condition is generated. Later updates and extended timing coverage do not have generated data yet.",
+            "Only the first 21-day condition is generated. Later windows of each event do not have generated data yet.",
         ],
     }
     write_json(out / "manifest.json", manifest)
     if cli.command == "plan":
-        print(forecasts[["forecast_id", "condition_start", "condition_end", "predicted_return", "predicted_volatility", "activation_start"]].to_string(index=False))
+        print(forecasts[["forecast_id", "condition_start", "condition_end", "predicted_return", "predicted_volatility"]].to_string(index=False))
         return
     import torch
     torch.set_num_threads(cli.threads)
@@ -431,7 +417,11 @@ def run(cli):
         # Complete train/validation generation before touching test backgrounds.
         for split_index, (split, (_, _, needed)) in enumerate(SPLITS.items()):
             for task_index, (label, forecast) in enumerate(tasks):
-                seed = int(np.random.SeedSequence([cli.generation_seed, 20, task_index, split_index]).generate_state(1)[0])
+                seed_index = task_index
+                if forecast is not None and forecast["setting"] == "E2":
+                    # Same generator noise/backgrounds as the matching E1 forecast in the default plan.
+                    seed_index = 2 * list(EVENTS).index(forecast["event"]) + 1
+                seed = int(np.random.SeedSequence([cli.generation_seed, 20, seed_index, split_index]).generate_state(1)[0])
                 summary = generate_split(model, fs, cs, features, prices, pools[split], pools["train"],
                                          forecast, split, needed, out / label / split, seed,
                                          batch_size=cli.batch_size)
@@ -464,7 +454,12 @@ def main(argv=None):
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--no-historical-control", action="store_true")
+    parser.add_argument("--settings", default="E0,E1",
+                        help="comma list; E2 (wrong direction) must run alone with --no-historical-control")
     cli = parser.parse_args(argv)
+    cli.settings = tuple(cli.settings.split(","))
+    if cli.settings != ("E0", "E1") and (cli.settings != ("E2",) or not cli.no_historical_control):
+        parser.error("supported: default E0,E1 or --settings E2 --no-historical-control")
     if cli.command == "generate" and cli.checkpoint is None:
         parser.error("generate requires --checkpoint")
     if cli.batch_size < 1 or cli.threads < 1:

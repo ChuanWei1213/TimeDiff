@@ -113,17 +113,17 @@ def report(directory):
     lines=["# TimeDiff 三情境首個 21 日前測生成報告", "",
            f"已完成本輪生成與稽核，共 **{total_candidates:,} 條候選、{total_retained:,} 條保留路徑**。共有 {len(failed)} 個資料池不足，總狀態為 `{manifest['status']}`。本輪未執行 PPO、D 組校準或交易回測。", "",
            "## 範圍與 checkpoint", "",
-           "依本輪確認，只產生三事件名義開始日起首個 21 交易日。時間誤差只移動策略啟用日及更新日；不移動建立報酬／波動條件的實際行情。事件其餘窗口與完整時間緩衝區尚未生成資料。", "",
+           "依本輪確認，只產生三事件名義開始日起首個 21 交易日。分析師只預測此窗口的報酬與波動，不預測事件時間。事件其餘窗口尚未生成資料。", "",
            f"重新以 seed=0 訓練：2005–2017 為訓練目標期，2018 全部 231 視窗選模；2019 不參與選模。特徵 scaler 擬合 {meta['feature_scaler_fit_start']}～{meta['feature_scaler_fit_end']}，條件 scaler 只擬合訓練目標。AR 預訓練 500 步後固定、diffusion 共 10,000 步、channels=64、condition loss=0.1、future mixup 關閉。依 2018 條件 MSE 選中 step={meta['best_step']:,}、MSE={meta['best_validation_condition_mse']:.6f}；不使用最後一步取代最佳權重。", "",
            f"此 seed=0 屬開發前測，不納入正式比較。{link('新 checkpoint',directory.parent/'train/model.pt')}；{link('訓練紀錄',directory.parent/'train/training.csv')}。", "",
            f"![Learning curve]({directory/'learning_curve.png'})", "",
            "## 固定預測與誤差抽樣", "",
-           "所有數字為 Dow 10 每日等權再平衡組合；σ 為 21 日日對數報酬樣本標準差乘 √252。預測與生成 RNG 分開管理，均使用 seed namespace 0；尚無 RL seed。E0 直接用實現值。E1 在以預測值為分母、再擴張最小誤差後的合法區間均勻抽樣，時間則在合法整數交易日均勻抽樣。", "",
-           "| 情境 | 設定 | 固定條件日期 | 發布日 | 預測 R | 預測 σ | 啟用日 | 持續交易日 |", "|---|---|---|---|---:|---:|---|---:|"]
+           "所有數字為 Dow 10 每日等權再平衡組合；σ 為 21 日日對數報酬樣本標準差乘 √252。預測與生成 RNG 分開管理，均使用 seed namespace 0；尚無 RL seed。E0 直接用實現值。E1 在以預測值為分母、再擴張最小誤差後的合法區間均勻抽樣。", "",
+           "| 情境 | 設定 | 固定條件日期 | 發布日 | 預測 R | 預測 σ |", "|---|---|---|---|---:|---:|"]
     for f in forecasts.itertuples():
-        lines.append(f"| {f.event} | {f.setting} | {f.condition_start}～{f.condition_end} | {f.release_date} | {f.predicted_return:.2%} | {f.predicted_volatility:.2%} | {f.activation_start} | {f.predicted_duration_days} |")
-    lines += ["", "發布時間定義為當日收盤後；最小誤差只用該日及之前資料。報酬下限為過去 21 日簡單報酬先平均後取絕對值；波動下限為過去 21 個每日可知的 21 日年化波動平均。E1 的三次報酬抽樣沒有方向錯誤；這不是方向正確率估計。時間等待日數合法範圍 16～26 日；完整事件持續期間合法範圍依序為 17～27、53～78、159～237 日。", "",
-              f"完整區間、抽樣值、絕對／相對誤差與緩衝日期見 {link('forecasts.csv',directory/'forecasts.csv')}。", "",
+        lines.append(f"| {f.event} | {f.setting} | {f.condition_start}～{f.condition_end} | {f.release_date} | {f.predicted_return:.2%} | {f.predicted_volatility:.2%} |")
+    lines += ["", "發布時間定義為當日收盤後；最小誤差只用該日及之前資料。報酬下限為過去 21 日簡單報酬先平均後取絕對值；波動下限為過去 21 個每日可知的 21 日年化波動平均。E1 的三次報酬抽樣沒有方向錯誤；這不是方向正確率估計。", "",
+              f"完整區間、抽樣值與絕對／相對誤差見 {link('forecasts.csv',directory/'forecasts.csv')}。", "",
               "## 保留數量與條件生成失敗", "",
               "| 條件 | 訓練 / 800 | 驗證 / 200 | 測試 / 200 | 訓練候選命中率 | 訓練候選保留率 |", "|---|---:|---:|---:|---:|---:|"]
     for label in labels:
