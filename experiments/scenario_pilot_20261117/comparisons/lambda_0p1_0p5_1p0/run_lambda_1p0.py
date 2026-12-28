@@ -4,11 +4,14 @@ from types import SimpleNamespace
 import hashlib,json,os,subprocess,sys,traceback
 from datetime import datetime,timezone
 
-ROOT=Path('/home/cwei1213/TimeDiff')
-HERE=Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parents[3]
+sys.path.insert(0, str(ROOT))
+from experiment_paths import EXPERIMENT_ROOT
+
+HERE = EXPERIMENT_ROOT / 'lambda_extension_20261116'
 BASE=ROOT/'outputs/dow10/conditional/scenario_pilot/run_20261114'
 OUT=HERE/'lambda_1p0'
-sys.path.insert(0,str(ROOT))
 from scripts.run_condition_loss_ablation import worker
 
 def save(value):
@@ -17,6 +20,9 @@ def save(value):
     tmp.replace(HERE/'pipeline_status.json')
 
 if __name__=='__main__':
+    if OUT.exists():
+        raise FileExistsError(f'Existing run at {OUT}')
+    HERE.mkdir(parents=True, exist_ok=True)
     start=datetime.now(timezone.utc).isoformat()
     state={'status':'training','started_utc':start,'weight':1.0,
            'baseline':str(BASE),'out':str(OUT),'physical_gpu':os.environ.get('CUDA_VISIBLE_DEVICES'),
@@ -33,7 +39,7 @@ if __name__=='__main__':
         save(state)
         # Retain the extra launcher alongside the worker's existing source snapshot.
         (OUT/'source_snapshot/run_lambda_1p0.py').write_bytes(Path(__file__).read_bytes())
-        subprocess.run(['/opt/anaconda3/envs/finrl_exp/bin/python',str(HERE/'plot_three_lambdas.py')],check=True,cwd=ROOT)
+        subprocess.run([os.environ.get('PLOT_PYTHON', '/opt/anaconda3/envs/finrl_exp/bin/python'),str(SCRIPT_DIR/'plot_three_lambdas.py')],check=True,cwd=ROOT)
         state.update(status='complete',completed_utc=datetime.now(timezone.utc).isoformat())
         save(state)
         print(json.dumps(state,ensure_ascii=False,indent=2),flush=True)

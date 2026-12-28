@@ -1,6 +1,7 @@
 """Three matched versions; show all candidates and selected paths on shared axes."""
 from pathlib import Path
 import json,hashlib
+import sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -9,8 +10,11 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import Rectangle
 
-P=Path(__file__).resolve().parent
-ROOT=Path('/home/cwei1213/TimeDiff/outputs/dow10/conditional/scenario_pilot')
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from experiment_paths import EXPERIMENT_ROOT, ROOT as PROJECT_ROOT
+
+P = EXPERIMENT_ROOT / 'lambda_extension_20261116'
+ROOT = PROJECT_ROOT / 'outputs/dow10/conditional/scenario_pilot'
 sources={.1:ROOT/'run_20261114/generation',.5:ROOT/'loss_ablation_20261115/lambda_0p5/generation',1.0:P/'lambda_1p0/generation'}
 events=['crash_2020','rebound_2020','bear_2022']
 names=['2020 急跌 E0','2020 反彈 E0','2022 熊市 E0']

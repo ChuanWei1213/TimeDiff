@@ -28,14 +28,15 @@ import numpy as np
 import pandas as pd
 
 import scenario_generation as sg
+from experiment_paths import EXPERIMENT_ROOT, ROOT
 from data_provider.dow10_cond import CLOSE_INDICES, PRED_LEN, load_features, portfolio_statistics
 from sample_joint_dow10 import load_conditioned_model, sha256
 
 LEVELS = [-60, -40, -20, 20, 40, 60]
 VARIABLES = ("ret", "vol")
-CHECKPOINT = Path("experiments/scenario_pilot_20261117/runs/lambda_0p5/train/model.pt")
-DATA = Path("datasets/dow10/prices_2004.csv")
-E0_GENERATION = Path("/mnt/sda1/juliana/e1_analysts/generation/f0")
+CHECKPOINT = ROOT / "experiments/scenario_pilot_20261117/runs/lambda_0p5/train/model.pt"
+DATA = ROOT / "datasets/dow10/prices_2004.csv"
+E0_GENERATION = EXPERIMENT_ROOT / "e1_analysts/generation/f0"
 
 
 def make_forecasts(features, levels=LEVELS, variables=VARIABLES, controls=True):
@@ -195,7 +196,7 @@ def generate(out, shard, of, device, batch_size=128, threads=4):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["plan", "generate"])
-    p.add_argument("--out", type=Path, default=Path("/mnt/sda1/juliana/e1_tolerance/generation"))
+    p.add_argument("--out", type=Path, default=EXPERIMENT_ROOT / "e1_tolerance/generation")
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--of", type=int, default=1)
     p.add_argument("--device", default="cuda:0")

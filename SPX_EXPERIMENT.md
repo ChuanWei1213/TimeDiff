@@ -306,8 +306,8 @@ No mixup + 條件一致性 loss（λ=0.1）放在同一份 notebook 比較，沿
 缺少的舊實驗計時標示「未記錄」，不推估。只讀取既有實驗，不重新訓練或取樣。
 
 ```bash
-MPLCONFIGDIR=/private/tmp/timediff-spx-mpl IPYTHONDIR=/private/tmp/timediff-spx-ipython \
-python3 notebooks/execute_in_process.py notebooks/spx_three_way_comparison.ipynb
+MPLCONFIGDIR=$HOME/.cache/timediff-spx-mpl IPYTHONDIR=$HOME/.cache/timediff-spx-ipython \
+/opt/anaconda3/envs/finrl_exp/bin/python notebooks/execute_in_process.py notebooks/spx_three_way_comparison.ipynb
 ```
 
 10 格程式已依序用 IPython 同程序模式執行，保存 5 張圖的 notebook 輸出，並核對 4,200 條原始路徑。

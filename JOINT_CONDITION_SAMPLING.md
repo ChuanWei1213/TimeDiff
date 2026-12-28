@@ -20,7 +20,7 @@
 只建立可檢查的取樣計畫，不需要 checkpoint：
 
 ```bash
-.venv-spx/bin/python sample_joint_dow10.py plan \
+/opt/anaconda3/envs/finrl_exp/bin/python sample_joint_dow10.py plan \
   --data datasets/dow10/prices_2004.csv \
   --train-start 2010-01-01 --train-end 2017-12-31 \
   --n-draws 500 --paths-per-condition 4 \
@@ -31,8 +31,8 @@
 使用條件式 Dow 10 checkpoint 生成 2,000 條路徑並診斷：
 
 ```bash
-OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLCONFIGDIR=/private/tmp/timediff-joint-mpl \
-  .venv-spx/bin/python sample_joint_dow10.py generate \
+OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLCONFIGDIR=$HOME/.cache/timediff-joint-mpl \
+  /opt/anaconda3/envs/finrl_exp/bin/python sample_joint_dow10.py generate \
   --data datasets/dow10/prices_2004.csv \
   --checkpoint outputs/dow10/conditional/empirical_joint/run_20261017/train/model.pt \
   --train-start 2010-01-01 --train-end 2017-12-31 \
@@ -78,9 +78,9 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MPLCONFIGDIR=/private/tmp/timediff-joint-mpl
 ## 測試
 
 ```bash
-MPLCONFIGDIR=/private/tmp/timediff-joint-mpl .venv-spx/bin/python -m pytest \
+MPLCONFIGDIR=$HOME/.cache/timediff-joint-mpl /opt/anaconda3/envs/finrl_exp/bin/python -m pytest \
   tests/test_joint_conditions.py tests/test_spx.py -q \
-  -o cache_dir=/private/tmp/timediff-joint-pytest-cache
+  -o cache_dir=$HOME/.cache/timediff-joint-pytest-cache
 ```
 
 測試涵蓋時間邊界、完整配對、70／30 來源名額、尾部重疊、固定種子、日期／資料污染防護、未來 decoder 不洩漏、已知複製／同統計不同形狀路徑，以及小型模型到完整輸出與覆寫拒絕的流程。測試中的隨機初始化小模型僅用於程式驗證，不是本次正式生成資料。

@@ -29,11 +29,12 @@ preprocess     walk_forward     evaluation.run_all
 ## 0. 環境
 
 ```bash
-conda activate Marcro2          # torch 2.9.1+cu128, GPU
+conda activate armd
 ```
 
-> 預設的 `/opt/anaconda3/bin/python` **無法訓練**（缺 `einops`，且 torch 為 CPU build）。
-> 它可以跑 `evaluation/`（純 numpy/pandas/scipy），但 `walk_forward_dow10.py` 必須用 Marcro2。
+本機的 Dow 10 訓練環境為 `armd`。TimeDiff 與 FinRL 共用的情境產物目錄可用
+`python experiment_paths.py` 查詢。若要更換位置，請在兩個專案的執行環境中設定相同的
+`TIMEDIFF_FINRL_ROOT`。情境生成與 PPO 輸入的對應方式見 [情境生成說明](SCENARIO_GENERATION.md)。
 
 ---
 
@@ -382,7 +383,7 @@ python exp_wf_collapse_probe.py --tag <tag> --parameterization v --cycles 0 13 2
 ### 接手第一步
 
 ```bash
-conda activate Marcro2
+conda activate armd
 python -m evaluation.run_all          # 約 3–5 分鐘，重現 results/tables/ 全部主表
 ```
 

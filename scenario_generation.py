@@ -445,7 +445,7 @@ def run(cli):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["plan", "generate"])
-    parser.add_argument("--data", type=Path, default=Path("datasets/dow10/prices_2004.csv"))
+    parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parent / "datasets/dow10/prices_2004.csv")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--forecast-seed", type=int, default=0)

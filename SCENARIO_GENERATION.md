@@ -76,3 +76,21 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /opt/anaconda3/envs/armd/bin/python \
 
 已版本化的 λ=0.1／0.2／0.5／1.0 模型、品質結果及原始資料索引，見
 [情境實驗紀錄](experiments/scenario_pilot_20261117/README.md)。
+
+## E1、E2 與容忍度實驗的路徑
+
+本機共用目錄預設為 `/mnt/sda/$USER/timediff_finrl`。若沒有該使用者的資料碟目錄，
+預設改用 `~/timediff_finrl`。可用環境變數 `TIMEDIFF_FINRL_ROOT` 指定其他位置。
+以下指令從 TimeDiff 根目錄執行，只建立容忍度計畫，不訓練模型。
+
+```bash
+/opt/anaconda3/envs/finrl_exp/bin/python scenario_tolerance.py plan
+```
+
+計畫使用專案內的 `datasets/dow10/prices_2004.csv` 和
+`experiments/scenario_pilot_20261117/runs/lambda_0p5/train/model.pt`。
+輸出預設在共用目錄下的 `e1_tolerance/generation`。實際生成控制組前，需先備妥
+`e1_analysts/generation/f0` 的 E0 路徑供逐項比對。E1、E2 使用 `scenario_generation.py`
+時，請用 `--out` 分別指向 `e1_analysts/generation/f<N>` 和
+`e2_wrong_direction/generation/f<N>`，並讓 `--forecast-seed` 等於該目錄的編號 0 到 4。
+E2 另需指定 `--settings E2 --no-historical-control`。
