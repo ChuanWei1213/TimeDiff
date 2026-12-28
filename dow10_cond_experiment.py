@@ -143,7 +143,7 @@ def train(cli):
     import torch
     from torch.utils.data import DataLoader
     from tqdm.auto import tqdm
-    from data_provider.dow10_cond import (COLUMNS, CLOSE_INDICES, PRED_LEN, Scaler, Dow10Windows,
+    from data_provider.dow10_cond import (COLUMNS, CLOSE_INDICES, PRED_LEN, UNIVERSE, Scaler, Dow10Windows,
                                           load_features, split_windows, window_conditions)
     from models_diffusion.DDPM import Model
 
@@ -220,7 +220,7 @@ def train(cli):
     saved_args = vars(args).copy()
     saved_args["device"] = str(args.device)
     meta = {
-        "format_version": 1, "universe": "dow10", "columns": COLUMNS,
+        "format_version": 1, "universe": UNIVERSE, "columns": COLUMNS,
         "close_indices": list(CLOSE_INDICES),
         "condition": "equal-weight daily-rebalanced portfolio: [cum_return_21d, ann_vol_ddof1]",
         "training_config": {k: str(v) if isinstance(v, Path) else v for k, v in vars(cli).items()},

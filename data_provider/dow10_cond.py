@@ -17,7 +17,8 @@ import torch
 from torch.utils.data import Dataset
 
 SEQ_LEN, PRED_LEN = 63, 21
-TICKERS = ["AAPL", "AMGN", "CRM", "CSCO", "IBM", "INTC", "MSFT", "NKE", "VZ", "WMT"]
+UNIVERSE = "etf10_ijr"
+TICKERS = ["SPY", "VTI", "QQQ", "VUG", "VTV", "IJH", "IWF", "IVW", "VGT", "IJR"]
 FEATS = ["rclose", "rhigh", "rlow"]
 COLUMNS = [f"{t}_{f}" for t in TICKERS for f in FEATS]
 CLOSE_INDICES = [i * len(FEATS) for i in range(len(TICKERS))]       # 0, 3, ..., 27

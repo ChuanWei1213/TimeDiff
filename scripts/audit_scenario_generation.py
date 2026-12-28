@@ -33,7 +33,7 @@ def audit(directory):
     assert meta["val_end"] == "2018-12-31"
     assert meta["args"]["use_future_mixup"] is False
     assert meta["args"]["lambda_condition"] > 0
-    curves = pd.read_csv(directory.parent / "train/training.csv")
+    curves = pd.read_csv(Path(manifest["checkpoint"]).with_name("training.csv"))
     best = curves.loc[curves.validation_condition_mse.idxmin()]
     assert int(best.step) == meta["best_step"]
     np.testing.assert_allclose(best.validation_condition_mse, meta["best_validation_condition_mse"], rtol=1e-14, atol=1e-15)

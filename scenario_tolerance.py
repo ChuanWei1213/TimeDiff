@@ -34,8 +34,8 @@ from sample_joint_dow10 import load_conditioned_model, sha256
 
 LEVELS = [-60, -40, -20, 20, 40, 60]
 VARIABLES = ("ret", "vol")
-CHECKPOINT = ROOT / "experiments/scenario_pilot_20261117/runs/lambda_0p5/train/model.pt"
-DATA = ROOT / "datasets/dow10/prices_2004.csv"
+CHECKPOINT = EXPERIMENT_ROOT / "train/model.pt"
+DATA = EXPERIMENT_ROOT / "prices_etf10.csv"
 E0_GENERATION = EXPERIMENT_ROOT / "e1_analysts/generation/f0"
 
 

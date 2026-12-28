@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from data_provider.dow10_cond import (
-    CLOSE_INDICES, COLUMNS, N_VARS, PRED_LEN, SEQ_LEN, TICKERS,
+    CLOSE_INDICES, COLUMNS, N_VARS, PRED_LEN, SEQ_LEN, TICKERS, UNIVERSE,
     Scaler, load_features, portfolio_statistics, wide_prices,
 )
 from data_provider.joint_conditions import make_joint_plan, paired_inputs
@@ -61,8 +61,8 @@ def load_conditioned_model(checkpoint, *, device, train_start, train_end, data_s
     if not isinstance(saved, dict) or not {"metadata", "state_dict"} <= saved.keys():
         raise ValueError("Need a conditional Dow 10 checkpoint with metadata and state_dict")
     meta = saved["metadata"]
-    if meta.get("universe") != "dow10" or meta.get("columns") != COLUMNS:
-        raise ValueError("Checkpoint must use the same ordered Dow 10 feature columns")
+    if meta.get("universe") != UNIVERSE or meta.get("columns") != COLUMNS:
+        raise ValueError(f"Checkpoint must use the same ordered {UNIVERSE} feature columns")
     if meta.get("close_indices") != list(CLOSE_INDICES):
         raise ValueError("Checkpoint close indices do not match the feature layout")
     if pd.Timestamp(train_start) < pd.Timestamp(meta["target_start"]):

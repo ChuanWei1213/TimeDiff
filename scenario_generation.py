@@ -418,8 +418,8 @@ def run(cli):
         for split_index, (split, (_, _, needed)) in enumerate(SPLITS.items()):
             for task_index, (label, forecast) in enumerate(tasks):
                 seed_index = task_index
-                if forecast is not None and forecast["setting"] == "E2":
-                    # Same generator noise/backgrounds as the matching E1 forecast in the default plan.
+                if forecast is not None and (forecast["setting"] == "E2" or cli.settings == ("E1",)):
+                    # Preserve the paired E1 stream even when redundant E0 tasks are skipped.
                     seed_index = 2 * list(EVENTS).index(forecast["event"]) + 1
                 seed = int(np.random.SeedSequence([cli.generation_seed, 20, seed_index, split_index]).generate_state(1)[0])
                 summary = generate_split(model, fs, cs, features, prices, pools[split], pools["train"],
@@ -455,11 +455,13 @@ def main(argv=None):
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--no-historical-control", action="store_true")
     parser.add_argument("--settings", default="E0,E1",
-                        help="comma list; E2 (wrong direction) must run alone with --no-historical-control")
+                        help="E0,E1, or E1/E2 alone with --no-historical-control")
     cli = parser.parse_args(argv)
     cli.settings = tuple(cli.settings.split(","))
-    if cli.settings != ("E0", "E1") and (cli.settings != ("E2",) or not cli.no_historical_control):
-        parser.error("supported: default E0,E1 or --settings E2 --no-historical-control")
+    if cli.settings != ("E0", "E1") and (
+        cli.settings not in (("E1",), ("E2",)) or not cli.no_historical_control
+    ):
+        parser.error("supported: default E0,E1 or --settings E1/E2 --no-historical-control")
     if cli.command == "generate" and cli.checkpoint is None:
         parser.error("generate requires --checkpoint")
     if cli.batch_size < 1 or cli.threads < 1:
