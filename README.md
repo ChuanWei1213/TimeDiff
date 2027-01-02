@@ -40,7 +40,7 @@ conda activate armd
 
 ## 1. 怎麼生資料
 
-### 1.1 前處理（只需跑一次，資料已在 repo 內）
+### 1.1 前處理（已有下列檔案時可跳過）
 
 ```bash
 python data_provider/preprocess_walkforward_dow10.py
@@ -54,6 +54,9 @@ python data_provider/preprocess_walkforward_dow10.py
 | `dow10_wf_ohlc.csv` | 同期間的 Close/High/Low（價格重建的 seed 來源） |
 
 定義：`rclose = log(C_t/C_{t-1})`、`rhigh = log(H_t/C_t)`、`rlow = log(L_t/C_t)`。
+
+兩個前處理入口共用下載與特徵計算，保留各自的交易日規則。Walk-forward 先排除任一股票缺少 Close、High 或 Low 的日期，再用上一個完整交易日計算報酬。
+原始入口 `python data_provider/diffusion_data_preprocessing_dow10.py` 先計算報酬再移除缺值，輸出 `dow10_returns.csv` 與 `dow10_adj_close.csv`。若某天缺收盤價，原始版會連次日報酬一起排除。
 
 ### 1.2 訓練 + 生成（同一支腳本）
 

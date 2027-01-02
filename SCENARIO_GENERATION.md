@@ -77,6 +77,23 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /opt/anaconda3/envs/armd/bin/python \
 已版本化的 λ=0.1／0.2／0.5／1.0 模型、品質結果及原始資料索引，見
 [情境實驗紀錄](experiments/scenario_pilot_20261117/README.md)。
 
+## 比較條件損失權重
+
+從專案根目錄執行。以下指令沿用既有的 λ=0.1 基準，分批訓練與生成其餘三組。
+
+```bash
+/opt/anaconda3/envs/armd/bin/python scripts/run_condition_loss_ablation.py \
+  --baseline outputs/dow10/conditional/scenario_pilot/run_20261114 \
+  --out outputs/dow10/conditional/scenario_pilot/ablation_new \
+  --weights 0.1 0.2 0.5 1.0 --deterministic
+```
+
+- 省略 `--weights` 時會比較基準、0.2 和 0.5。每個權重須為相異的有限正數。基準權重從 manifest 讀取，列入比較但不重訓。
+- 預設使用 GPU 0 和 1。單卡可設定 `CUDA_VISIBLE_DEVICES=0`。每張卡同時執行一組。
+- 若要在相同硬體及軟體環境比對兩次訓練，兩次都加上 `--deterministic`。只固定種子時，GPU 計算仍可能產生不同的 checkpoint 及路徑。
+- 每組的 `generation/audit.json` 檢查資料與篩選規則，配額是否達標另見 `generation/generation_summary.csv`。舊版預測檔若含已停用的時序欄位，僅在時序未改變條件日期時允許略過這 13 欄，其餘欄位逐格比對。
+- `scripts/analyze_condition_loss_ablation.py` 的圖表與研究文字專供原始 0.1、0.2、0.5 實驗。自訂組合請使用各組實際生成的統計表。
+
 ## E1、E2 與容忍度實驗的路徑
 
 本機共用目錄預設為 `/mnt/sda/$USER/timediff_finrl`。若沒有該使用者的資料碟目錄，

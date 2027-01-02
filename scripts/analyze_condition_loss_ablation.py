@@ -22,6 +22,7 @@ sys.path.insert(0,str(ROOT))
 from data_provider.dow10_cond import load_features
 from sample_joint_dow10 import sha256
 from scenario_generation import write_json
+from scripts.audit_scenario_generation import verify_paired_inputs
 
 WEIGHTS=(.1,.2,.5)
 SPLITS=("train","validation","test")
@@ -103,8 +104,7 @@ def collect(root,baseline):
         assert m["data_sha256"]==baseline_manifest["data_sha256"]
         for field in ("batch_size","forecast_seed","generation_seed","generation_relative_tolerance","candidate_multiplier","splits"):
             assert m[field]==baseline_manifest[field],field
-        for filename in ("forecasts.csv","train_background_pool.csv","validation_background_pool.csv","test_background_pool.csv"):
-            assert sha256(generation/filename)==sha256(baseline/"generation"/filename)
+        verify_paired_inputs(generation, baseline / "generation")
         meta=m["generator_metadata"]
         for field in ("feature_scaler","condition_scaler","split_windows"):
             assert meta[field]==baseline_manifest["generator_metadata"][field]
@@ -391,7 +391,7 @@ def run(root,baseline,refresh=False):
     audit={"status":"passed","models":3,"cohorts":len(alignment),"candidates":int(metrics[metrics.stage=="all"].n.sum()),
            "initialization_of_new_models":initial,"best_lambda_by_2018_condition_mse":best,
            "checks":["data/scalers/splits identical","original training config changed only output and lambda","frozen AR identical to baseline (worker checks)",
-                     "all forecast/background files byte-identical","every candidate background/target/source index identical",
+                     "identical forecast fields excluding retired timing columns, byte-identical background pools","every candidate background/target/source index identical",
                      "all candidate statistics independently recalculated","saved hit flags independently recalculated",
                      "shape comparisons use the exact same candidate pairs before filtering","source candidate/checkpoint hashes verified"],
            "alignment":alignment,"selection_caveat":"exploratory after inspected baseline diagnostics; checkpoint selection uses only 2018 true conditions",

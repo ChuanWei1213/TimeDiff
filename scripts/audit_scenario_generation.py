@@ -1,5 +1,6 @@
 """Independently recompute the saved first-window generation contracts."""
 import argparse
+import csv
 from collections import Counter
 import hashlib
 import json
@@ -14,6 +15,38 @@ sys.path.insert(0, str(ROOT))
 from data_provider.dow10_cond import load_features, wide_prices
 from sample_joint_dow10 import sha256
 from scenario_generation import write_json
+
+
+# The original pilot also recorded a timing forecast. Those fields were retired
+# when generation was restricted to the first nominal 21-day window.
+LEGACY_TIMING = {
+    "wait_lower", "wait_upper", "predicted_wait_days", "duration_lower", "duration_upper",
+    "predicted_duration_days", "activation_start", "activation_last_inclusive",
+    "activation_end_exclusive", "first_update_date", "allowed_buffer_start",
+    "allowed_buffer_end", "timing_changes_condition_dates",
+}
+
+
+def verify_paired_inputs(generation, reference):
+    """Keep the exact background checks and compare forecast cells without float rounding."""
+    for split in ("train", "validation", "test"):
+        name = f"{split}_background_pool.csv"
+        assert sha256(generation / name) == sha256(reference / name), name
+
+    current, original = generation / "forecasts.csv", reference / "forecasts.csv"
+    if sha256(current) == sha256(original):
+        return
+    with original.open(newline="") as stream:
+        header, *rows = csv.reader(stream)
+    with current.open(newline="") as stream:
+        fields, *actual = csv.reader(stream)
+    keep = [i for i, name in enumerate(header) if name not in LEGACY_TIMING]
+    assert set(header) - set(fields) == LEGACY_TIMING, "unexpected forecasts.csv schema"
+    assert len(header) == len(set(header)) and fields == [header[i] for i in keep]
+    assert rows and all(len(row) == len(header) for row in rows)
+    timing = header.index("timing_changes_condition_dates")
+    assert all(row[timing] == "False" for row in rows), "timing changed forecast dates"
+    assert actual == [[row[i] for i in keep] for row in rows], "forecast values changed"
 
 
 def audit(directory):
