@@ -30,7 +30,7 @@ import pandas as pd
 import scenario_generation as sg
 from experiment_paths import EXPERIMENT_ROOT, ROOT
 from data_provider.dow10_cond import CLOSE_INDICES, PRED_LEN, load_features, portfolio_statistics
-from sample_joint_dow10 import load_conditioned_model, sha256
+from sample_joint_dow10 import SHARED_MODEL_SOURCES, load_conditioned_model, sha256
 
 LEVELS = [-60, -40, -20, 20, 40, 60]
 VARIABLES = ("ret", "vol")
@@ -116,7 +116,8 @@ def plan(out, levels=LEVELS, controls=True, skip=(), corners=False):
         "generator_seed": "SeedSequence([0, 20, 2*event_index, split_index]) = the event's E0 seed",
         "splits": sg.SPLITS, "top_up": "5x candidates; if short, regenerate with 25x (same seed); use 25x",
         "controls": "ctl0 = E0 regenerated, compared bit-for-bit with E1-run E0 paths; not trained",
-        "source_sha256": {f: sha256(Path(__file__).parent / f) for f in ["scenario_tolerance.py", "scenario_generation.py"]},
+        "source_sha256": {f: sha256(Path(__file__).parent / f) for f in [
+            *SHARED_MODEL_SOURCES, "scenario_tolerance.py", "scenario_generation.py"]},
     }
     sg.write_json(out / "manifest.json", manifest)
     print(forecasts[["forecast_id", "predicted_return", "predicted_volatility"]].to_string(index=False))

@@ -21,7 +21,7 @@ from data_provider.dow10_cond import (
     portfolio_log_returns, portfolio_statistics, wide_prices,
 )
 from dow10_cond_experiment import decoder, mean_pairwise_corr, reconstruct_prices
-from sample_joint_dow10 import load_conditioned_model, sha256
+from sample_joint_dow10 import SHARED_MODEL_SOURCES, load_conditioned_model, sha256
 
 EVENTS = {
     "crash_2020": ("2020-02-13", "2020-03-16", 22),
@@ -375,7 +375,7 @@ def run(cli):
         "batch_size": cli.batch_size, "device": cli.device,
         "versions": {"python": platform.python_version(), "numpy": np.__version__, "pandas": pd.__version__},
         "source_sha256": {f:sha256(Path(__file__).parent/f) for f in [
-            "scenario_generation.py", "dow10_cond_experiment.py", "sample_joint_dow10.py",
+            *SHARED_MODEL_SOURCES, "scenario_generation.py", "dow10_cond_experiment.py", "sample_joint_dow10.py",
             "data_provider/dow10_cond.py", "models_diffusion/DDPM.py", "models_diffusion/condition_loss.py",
             "models_diffusion/diffusion_worker.py", "models_diffusion/DDPM_modules/DDPM_CNNNet.py",
             "models_diffusion/samplers/dpm_sampler.py", "models_diffusion/samplers/dpm_solver.py"]},

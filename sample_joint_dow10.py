@@ -28,6 +28,7 @@ from dow10_cond_experiment import decoder, reconstruct_prices
 from output_layout import resolve_output_path
 
 ROOT = Path(__file__).resolve().parent
+SHARED_MODEL_SOURCES = ("data_provider/common.py", "models_diffusion/experiment_config.py")
 
 
 def sha256(path):
@@ -39,7 +40,7 @@ def sha256(path):
 
 
 def source_metadata(data):
-    files = ["sample_joint_dow10.py", "output_layout.py", "data_provider/joint_conditions.py",
+    files = [*SHARED_MODEL_SOURCES, "sample_joint_dow10.py", "output_layout.py", "data_provider/joint_conditions.py",
              "data_provider/dow10_cond.py", "evaluation/joint_condition_diagnostics.py",
              "dow10_cond_experiment.py", "models_diffusion/DDPM.py",
              "models_diffusion/DDPM_modules/DDPM_CNNNet.py",

@@ -24,6 +24,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
+from models_diffusion.experiment_config import build_model_args, decoder
 from output_layout import resolve_output_path
 
 ROOT = Path(__file__).resolve().parent
@@ -95,30 +96,11 @@ def pick_anchors(dates, start, end, mode, per_year=2):
 
 # ───────────────────────────────── torch parts ─────────────────────────────────
 def model_args(device, channels=64, parameterization="v", sampler="dpm"):
-    import torch
-    from data_provider.dow10_cond import SEQ_LEN, PRED_LEN, N_VARS
-    return SimpleNamespace(
-        device=torch.device(device), num_vars=N_VARS, seq_len=SEQ_LEN, label_len=21,
-        pred_len=PRED_LEN, diff_steps=100, sampling_steps=20, UNet_Type="CNN",
-        type_sampler=sampler, parameterization=parameterization, features="M",
-        market_condition_dim=2, vis_ar_part=False, use_future_mixup=False,
-        use_window_normalization=False, ddpm_inp_embed=channels,
-        ddpm_dim_diff_steps=channels, ddpm_channels_conv=channels,
-        ddpm_channels_fusion_I=channels, ddpm_layers_inp=5, ddpm_layers_I=5,
-        ddpm_layers_II=5, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=channels,
-        ablation_study_F_type="CNN", ablation_study_case="none",
-        our_ddpm_clip=100., noise_dist="gaussian", use_xt_residual=False,
-        use_volatility_loss=False, use_leverage_loss=False, use_fat_tail_loss=False,
-        lambda_energy_max=0., lambda_cross_max=0.,
+    from data_provider.dow10_cond import N_VARS
+
+    return build_model_args(
+        device, num_vars=N_VARS, channels=channels, parameterization=parameterization, sampler=sampler,
     )
-
-
-def decoder(history, future=None):
-    import torch
-    from data_provider.dow10_cond import PRED_LEN, N_VARS
-    if future is None:
-        future = torch.zeros(history.shape[0], PRED_LEN, N_VARS, device=history.device)
-    return torch.cat([history[:, -21:], future], dim=1)
 
 
 def validation_score(model, loader, fs, cs, max_batches):
@@ -143,7 +125,7 @@ def train(cli):
     import torch
     from torch.utils.data import DataLoader
     from tqdm.auto import tqdm
-    from data_provider.dow10_cond import (COLUMNS, CLOSE_INDICES, PRED_LEN, Scaler, Dow10Windows,
+    from data_provider.dow10_cond import (COLUMNS, CLOSE_INDICES, SEQ_LEN, Scaler, Dow10Windows,
                                           load_features, split_windows, window_conditions)
     from models_diffusion.DDPM import Model
 
@@ -155,7 +137,7 @@ def train(cli):
     _, features = load_features(cli.data)
     splits = split_windows(features, cli.target_start, cli.train_end, cli.val_end)
     # Scalers fit on TRAIN rows only (from the first train history row to train_end).
-    first_row = splits["train"][0] - 63
+    first_row = splits["train"][0] - SEQ_LEN
     scaler_rows = features.iloc[first_row:].loc[:cli.train_end, COLUMNS]
     if getattr(cli, "scaler_start", None):
         scaler_rows = scaler_rows.loc[cli.scaler_start:]

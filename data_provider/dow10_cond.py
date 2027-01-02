@@ -16,7 +16,8 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 
-SEQ_LEN, PRED_LEN = 63, 21
+from data_provider.common import PRED_LEN, SEQ_LEN, Scaler
+
 TICKERS = ["AAPL", "AMGN", "CRM", "CSCO", "IBM", "INTC", "MSFT", "NKE", "VZ", "WMT"]
 FEATS = ["rclose", "rhigh", "rlow"]
 COLUMNS = [f"{t}_{f}" for t in TICKERS for f in FEATS]
@@ -116,26 +117,6 @@ def load_features(path):
 
 
 # ───────────────────────────── scaling / windows ─────────────────────────────
-class Scaler:
-    def __init__(self, mean, scale):
-        self.mean = np.asarray(mean, dtype=np.float64)
-        self.scale = np.asarray(scale, dtype=np.float64)
-
-    @classmethod
-    def fit(cls, values):
-        values = np.asarray(values, dtype=np.float64)
-        return cls(values.mean(axis=0), np.maximum(values.std(axis=0), 1e-8))
-
-    def transform(self, values):
-        return ((np.asarray(values) - self.mean) / self.scale).astype(np.float32)
-
-    def inverse(self, values):
-        return np.asarray(values) * self.scale + self.mean
-
-    def state(self):
-        return {"mean": self.mean.tolist(), "scale": self.scale.tolist()}
-
-
 def window_conditions(raw, starts):
     """raw: [T, 30] raw features; starts: target start rows -> [n, 2] raw conditions."""
     return np.array([portfolio_statistics(raw[s:s + PRED_LEN][:, CLOSE_INDICES]) for s in starts])

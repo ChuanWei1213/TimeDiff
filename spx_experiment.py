@@ -17,6 +17,7 @@ from tqdm.auto import tqdm
 from data_provider.spx import (SEQ_LEN, PRED_LEN, FEATURES, Scaler, SPXWindows,
                                download_spx, load_features, market_statistics, split_windows)
 from models_diffusion.DDPM import Model
+from models_diffusion.experiment_config import build_model_args, decoder
 
 ROOT = Path(__file__).resolve().parent
 
@@ -29,27 +30,10 @@ def timestamp(device):
 
 def model_args(device='cpu', channels=64, conditioned=True, parameterization='v', sampler='dpm',
                future_mixup=False):
-    return SimpleNamespace(
-        device=torch.device(device), num_vars=3, seq_len=SEQ_LEN, label_len=21,
-        pred_len=PRED_LEN, diff_steps=100, sampling_steps=20, UNet_Type='CNN',
-        type_sampler=sampler, parameterization=parameterization, features='M',
-        market_condition_dim=2 if conditioned else 0, vis_ar_part=False,
-        use_future_mixup=future_mixup,
-        use_window_normalization=False, ddpm_inp_embed=channels,
-        ddpm_dim_diff_steps=channels, ddpm_channels_conv=channels,
-        ddpm_channels_fusion_I=channels, ddpm_layers_inp=5, ddpm_layers_I=5,
-        ddpm_layers_II=5, cond_ddpm_num_layers=5, cond_ddpm_channels_conv=channels,
-        ablation_study_F_type='CNN', ablation_study_case='none',
-        our_ddpm_clip=100., noise_dist='gaussian', use_xt_residual=False,
-        use_volatility_loss=False, use_leverage_loss=False, use_fat_tail_loss=False,
-        lambda_energy_max=0., lambda_cross_max=0.,
+    return build_model_args(
+        device, num_vars=len(FEATURES), channels=channels, parameterization=parameterization,
+        sampler=sampler, market_condition_dim=2 if conditioned else 0, future_mixup=future_mixup,
     )
-
-
-def decoder(history, future=None):
-    if future is None:
-        future = torch.zeros(history.shape[0], PRED_LEN, 3, device=history.device)
-    return torch.cat([history[:, -21:], future], dim=1)
 
 
 def batches_forever(loader):
