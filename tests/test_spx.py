@@ -7,6 +7,7 @@ from data_provider.spx import (Scaler, SPXWindows, load_features, market_statist
                                split_windows)
 from models_diffusion.DDPM import Model
 from models_diffusion.condition_loss import condition_consistency_losses
+from notebooks import spx_comparison, spx_plots
 from spx_experiment import decoder, main, model_args
 
 torch.set_num_threads(1)
@@ -165,6 +166,43 @@ def test_cli_round_trip(tmp_path, monkeypatch, lambda_condition):
     np.testing.assert_allclose(metrics.iloc[0][['return', 'volatility']].to_numpy(dtype=float), actual)
     assert (output_dir/'condition_distributions.png').is_file()
     assert json.loads((output_dir/'timings.json').read_text())['generation_seconds'] > 0
+
+    runs = spx_comparison.load_runs({'model': {'train': checkpoint_dir, 'samples': output_dir}})
+    sampling = runs['model']['sampling']
+    targets = np.asarray(sampling['conditions'])
+    individual, summary = spx_comparison.summarize(
+        runs, targets, sampling['return_tolerance'], sampling['volatility_tolerance'])
+    assert len(individual) == 10
+    assert summary.n.tolist() == [5, 5]
+    runs['model']['saved_metrics'].loc[0, 'return'] += .1
+    with pytest.raises(AssertionError):
+        spx_comparison.summarize(runs, targets, sampling['return_tolerance'], sampling['volatility_tolerance'])
+
+
+def test_comparison_uses_percentage_points_and_matches_by_scenario():
+    summary = pd.DataFrame({
+        'method': ['old', 'old', 'new', 'new'], 'scenario': [0, 1, 1, 0],
+        'return_mae': [.03, .02, .01, .04], 'volatility_mae': [.04, .03, .05, .01],
+        'joint_hit_rate': [.10, .20, .25, .15], 'target_return': [0, .1, .1, 0],
+        'target_volatility': [.2] * 4,
+    })
+    deltas = spx_comparison.deltas(summary, 'old', 'new').sort_index()
+    np.testing.assert_allclose(deltas.return_mae_delta_pp, [1, -1])
+    np.testing.assert_allclose(deltas.volatility_mae_delta_pp, [-3, 2])
+    np.testing.assert_allclose(deltas.joint_hit_rate_delta_pp, [5, 5])
+
+
+@pytest.mark.parametrize('diffusion_only, expected', [(True, 2.), (False, 3.)])
+def test_comparison_loss_curve(diffusion_only, expected):
+    import matplotlib.pyplot as plt
+    log = pd.DataFrame({'step': [1], 'train_loss': [3.], 'diffusion_loss': [2.],
+                        'validation_condition_mse': [1.]})
+    runs = {'model': {'training': log, 'meta': {'best_step': 1, 'best_validation_condition_mse': 1.}}}
+    fig = spx_plots.training_curves(runs, {'model': 'blue'}, {'model': '-'}, diffusion_only=diffusion_only)
+    try:
+        np.testing.assert_array_equal(fig.axes[0].lines[0].get_ydata(), [expected])
+    finally:
+        plt.close(fig)
 
 
 def test_condition_loss_statistics_and_per_path_errors():
